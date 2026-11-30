@@ -22,7 +22,7 @@
       <section
         class="cadastro-card card border-0 rounded-4 shadow-lg p-3 p-md-4 d-flex flex-column align-items-stretch"
       >
-        <ul class="nav nav-pills d-flex gap-2" id="cadastroPills" role="tablist">
+        <ul class="nav nav-pills d-none gap-2" id="cadastroPills" role="tablist">
           <li class="nav-item" role="presentation">
             <button
               class="nav-link active bg-warning"
@@ -84,9 +84,9 @@
             ></button>
           </li>
         </ul>
-
-        <div class="tab-content w-100" id="cadastroTabContent">
-          <!-- #region [rgba(231, 76, 60, 0.15)] Cadastro Passo 1 e 2 - Credenciais e Riot ID -->
+        <!-- #endregion -->
+        <!-- #region [rgba(231, 76, 60, 0.15)] Cadastro Passo 1- Credenciais -->
+        <form class="tab-content w-100" id="form-cadastro" action="#" method="post">
           <article
             class="tab-pane fade show active"
             id="step-1"
@@ -119,15 +119,37 @@
                   name="username"
                   class="form-control input-box-dark"
                   placeholder="usuário"
-                  autocomplete="username"
+                  required
+                  pattern="[a-zA-Z0-9_#!@$%&*,.;:\-]{3,16}"
                 />
-                <ul class="list-unstyled mb-0 mt-2 ps-1">
-                  <li class="checklist-item d-flex align-items-center gap-2 small text-secondary">
+                <ul class="list-unstyled mb-0 mt-2 ps-1 d-flex flex-column gap-1">
+                  <li
+                    id="isdisp"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
                     <span
                       class="check-icon rounded-circle d-flex align-items-center justify-content-center"
                       >✕</span
                     >
                     <span>Nome de usuário disponível</span>
+                  </li>
+                  <li
+                    class="patrnvalid checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Possui de 3 a 16 letras</span>
+                  </li>
+                  <li
+                    class="patrnvalid checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Não possuí espaços</span>
                   </li>
                 </ul>
               </fieldset>
@@ -143,30 +165,43 @@
                   class="form-control input-box-dark"
                   placeholder="senha"
                   autocomplete="new-password"
+                  required
                 />
                 <ul class="list-unstyled mb-0 mt-2 ps-1 d-flex flex-column gap-1">
-                  <li class="checklist-item d-flex align-items-center gap-2 small text-secondary">
+                  <li
+                    id="passVal1"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
                     <span
                       class="check-icon rounded-circle d-flex align-items-center justify-content-center"
                       >✕</span
                     >
                     <span>Conter letras maiúsculas e minúsculas</span>
                   </li>
-                  <li class="checklist-item d-flex align-items-center gap-2 small text-secondary">
+                  <li
+                    id="passVal2"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
                     <span
                       class="check-icon rounded-circle d-flex align-items-center justify-content-center"
                       >✕</span
                     >
                     <span>Não ser o seu nome de usuário</span>
                   </li>
-                  <li class="checklist-item d-flex align-items-center gap-2 small text-secondary">
+                  <li
+                    id="passVal3"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
                     <span
                       class="check-icon rounded-circle d-flex align-items-center justify-content-center"
                       >✕</span
                     >
                     <span>Ter ao menos um número</span>
                   </li>
-                  <li class="checklist-item d-flex align-items-center gap-2 small text-secondary">
+                  <li
+                    id="passVal4"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
                     <span
                       class="check-icon rounded-circle d-flex align-items-center justify-content-center"
                       >✕</span
@@ -179,9 +214,9 @@
               <footer class="d-flex flex-column align-items-center mt-2">
                 <button
                   type="button"
-                  class="btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-2"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="first"
+                  disabled
                 >
                   Próximo
                 </button>
@@ -195,6 +230,8 @@
             </div>
           </article>
 
+          <!-- #endregion -->
+          <!-- #region [rgba(40, 12, 90, 0.15)] Cadastro Passo 2 - Riot ID -->
           <article class="tab-pane fade" id="step-2" role="tabpanel" aria-labelledby="tab-2">
             <div class="d-flex flex-column gap-3">
               <p
@@ -223,13 +260,48 @@
                   class="form-control input-box-dark"
                   placeholder="ID#TAG"
                 />
-                <ul class="list-unstyled mb-0 mt-2 ps-1">
-                  <li class="checklist-item d-flex align-items-center gap-2 small text-secondary">
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-0 mt-2 ps-1">
+                  <li
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                    id="valRID0"
+                  >
                     <span
                       class="check-icon rounded-circle d-flex align-items-center justify-content-center"
                       >✕</span
                     >
                     <span>ID Riot válido</span>
+                  </li>
+                  <li
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                    id="valRID1"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Contém o caractere # separando o nome e a tagline</span>
+                  </li>
+
+                  <li
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                    id="valRID2"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Nome de jogo com 3 a 16 caracteres</span>
+                  </li>
+
+                  <li
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                    id="valRID3"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Tagline com 3 a 5 caracteres</span>
                   </li>
                 </ul>
               </fieldset>
@@ -237,17 +309,15 @@
               <footer class="d-flex flex-column align-items-center mt-2">
                 <button
                   type="button"
-                  class="btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-3"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="second"
+                  disabled
                 >
                   Próximo
                 </button>
                 <button
                   type="button"
-                  class="btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-1"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
                 >
                   Voltar à etapa anterior
                 </button>
@@ -255,7 +325,6 @@
             </div>
           </article>
           <!-- #endregion -->
-
           <!-- #region [rgba(241, 196, 15, 0.15)] Cadastro Passo 3 - Matchmaking e Funções -->
           <article class="tab-pane fade" id="step-3" role="tabpanel" aria-labelledby="tab-3">
             <div class="d-flex flex-column gap-3">
@@ -285,68 +354,26 @@
                   Selecione o elo em que você está para encontrar jogadores do seu nível!
                 </p>
 
-                <ul class="row row-cols-3 g-2 list-unstyled mb-0">
-                  <li class="col">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/ferro.webp" alt="Ferro" />
-                      <figcaption class="rank-name">Ferro</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/bronze.webp" alt="Bronze" />
-                      <figcaption class="rank-name">Bronze</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/prata.webp" alt="Prata" />
-                      <figcaption class="rank-name">Prata</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/ouro.webp" alt="Ouro" />
-                      <figcaption class="rank-name">Ouro</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/platina.webp" alt="Platina" />
-                      <figcaption class="rank-name">Platina</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="rank-card-item selected mb-0">
-                      <img src="img/ranks/diamante.webp" alt="Diamante" />
-                      <figcaption class="rank-name">Diamante</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/ascendente.webp" alt="Ascendente" />
-                      <figcaption class="rank-name">Ascendente</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/imortal.webp" alt="Imortal" />
-                      <figcaption class="rank-name">Imortal</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/radiante.webp" alt="Radiante" />
-                      <figcaption class="rank-name">Radiante</figcaption>
-                    </figure>
-                  </li>
-                </ul>
+                <ul id="ranklist" class="row row-cols-3 g-2 list-unstyled mb-0"></ul>
 
                 <nav class="tier-division-bar align-self-center px-3 py-2 rounded-3 mt-2">
                   <span class="division-label">Posição atual:</span>
-                  <button type="button" class="btn-division">I</button>
-                  <button type="button" class="btn-division active">II</button>
-                  <button type="button" class="btn-division">III</button>
+                  <label class="subrank btn-division" for="I">
+                    <input type="radio" class="d-none" name="sub" id="I" value="I" required />I
+                  </label>
+                  <label class="subrank btn-division" for="II">
+                    <input type="radio" class="d-none" name="sub" id="II" value="II" required />II
+                  </label>
+                  <label class="subrank btn-division" for="III">
+                    <input
+                      type="radio"
+                      class="d-none"
+                      name="sub"
+                      id="III"
+                      value="III"
+                      required
+                    />III
+                  </label>
                 </nav>
               </section>
 
@@ -367,40 +394,68 @@
 
                 <ul class="row row-cols-2 g-2 list-unstyled mb-0">
                   <li class="col">
-                    <div class="role-card-item">
+                    <label for="Duelista" class="role-card-item w-100 mb-0">
                       <span class="d-flex align-items-center gap-2">
+                        <input
+                          type="checkbox"
+                          class="d-none"
+                          name="roles"
+                          id="Duelista"
+                          value="Duelista"
+                        />
                         <img src="img/roles/duelista.webp" alt="duelista" />
                         <span class="role-title">Duelista</span>
                       </span>
                       <span class="check-circle"></span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col">
-                    <div class="role-card-item">
+                    <label for="Controlador" class="role-card-item w-100 mb-0">
                       <span class="d-flex align-items-center gap-2">
+                        <input
+                          type="checkbox"
+                          class="d-none"
+                          name="roles"
+                          id="Controlador"
+                          value="Controlador"
+                        />
                         <img src="img/roles/controlador.webp" alt="controlador" />
                         <span class="role-title">Controlador</span>
                       </span>
                       <span class="check-circle"></span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col">
-                    <div class="role-card-item">
+                    <label for="Iniciador" class="role-card-item w-100 mb-0">
                       <span class="d-flex align-items-center gap-2">
+                        <input
+                          type="checkbox"
+                          class="d-none"
+                          name="roles"
+                          id="Iniciador"
+                          value="Iniciador"
+                        />
                         <img src="img/roles/iniciador.webp" alt="iniciador" />
                         <span class="role-title">Iniciador</span>
                       </span>
                       <span class="check-circle"></span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col">
-                    <div class="role-card-item">
+                    <label for="Sentinela" class="role-card-item w-100 mb-0">
                       <span class="d-flex align-items-center gap-2">
+                        <input
+                          type="checkbox"
+                          class="d-none"
+                          name="roles"
+                          id="Sentinela"
+                          value="Sentinela"
+                        />
                         <img src="img/roles/sentinela.webp" alt="sentinela" />
                         <span class="role-title">Sentinela</span>
                       </span>
                       <span class="check-circle"></span>
-                    </div>
+                    </label>
                   </li>
                 </ul>
               </section>
@@ -408,17 +463,15 @@
               <footer class="d-flex flex-column align-items-center mt-2">
                 <button
                   type="button"
-                  class="btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-4"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="third"
+                  disabled
                 >
                   Próximo
                 </button>
                 <button
                   type="button"
-                  class="btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-2"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
                 >
                   Voltar à etapa anterior
                 </button>
@@ -461,101 +514,478 @@
                 </header>
 
                 <ul class="row row-cols-4 g-2 agents-grid-scroll list-unstyled mb-0">
+                  <!-- 1. Astra -->
                   <li class="col">
-                    <figure class="agent-card-item selected mb-0">
-                      <span class="agent-check-badge red">✓</span>
-                      <img class="agent-avatar" src="img/agents/reyna.webp" alt="Reyna" />
-                      <figcaption class="agent-name">Reyna</figcaption>
-                      <span class="agent-role">Duelista</span>
-                    </figure>
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aAstra"
+                      value="Astra"
+                      class="d-none"
+                    />
+                    <label for="aAstra" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/astra.webp" alt="Astra" />
+                        <figcaption class="agent-name">Astra</figcaption>
+                        <span class="agent-role">Controlador</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 2. Breach -->
                   <li class="col">
-                    <figure class="agent-card-item selected mb-0">
-                      <span class="agent-check-badge red">✓</span>
-                      <img class="agent-avatar" src="img/agents/omen.webp" alt="Omen" />
-                      <figcaption class="agent-name">Omen</figcaption>
-                      <span class="agent-role">Controlador</span>
-                    </figure>
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aBreach"
+                      value="Breach"
+                      class="d-none"
+                    />
+                    <label for="aBreach" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/breach.webp" alt="Breach" />
+                        <figcaption class="agent-name">Breach</figcaption>
+                        <span class="agent-role">Iniciador</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 3. Brimstone -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/jett.webp" alt="Jett" />
-                      <figcaption class="agent-name">Jett</figcaption>
-                      <span class="agent-role">Duelista</span>
-                    </figure>
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aBrimstone"
+                      value="Brimstone"
+                      class="d-none"
+                    />
+                    <label for="aBrimstone" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/brimstone.webp" alt="Brimstone" />
+                        <figcaption class="agent-name">Brimstone</figcaption>
+                        <span class="agent-role">Controlador</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 4. Chamber -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/viper.webp" alt="Viper" />
-                      <figcaption class="agent-name">Viper</figcaption>
-                      <span class="agent-role">Controlador</span>
-                    </figure>
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aChamber"
+                      value="Chamber"
+                      class="d-none"
+                    />
+                    <label for="aChamber" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/chamber.webp" alt="Chamber" />
+                        <figcaption class="agent-name">Chamber</figcaption>
+                        <span class="agent-role">Sentinela</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 5. Clove -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/killjoy.webp" alt="Killjoy" />
-                      <figcaption class="agent-name">Killjoy</figcaption>
-                      <span class="agent-role">Sentinela</span>
-                    </figure>
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aClove"
+                      value="Clove"
+                      class="d-none"
+                    />
+                    <label for="aClove" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/clove.webp" alt="Clove" />
+                        <figcaption class="agent-name">Clove</figcaption>
+                        <span class="agent-role">Controlador</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 6. Cypher -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/sova.webp" alt="Sova" />
-                      <figcaption class="agent-name">Sova</figcaption>
-                      <span class="agent-role">Iniciador</span>
-                    </figure>
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aCypher"
+                      value="Cypher"
+                      class="d-none"
+                    />
+                    <label for="aCypher" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/cypher.webp" alt="Cypher" />
+                        <figcaption class="agent-name">Cypher</figcaption>
+                        <span class="agent-role">Sentinela</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 7. Deadlock -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/fade.webp" alt="Fade" />
-                      <figcaption class="agent-name">Fade</figcaption>
-                      <span class="agent-role">Iniciador</span>
-                    </figure>
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aDeadlock"
+                      value="Deadlock"
+                      class="d-none"
+                    />
+                    <label for="aDeadlock" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/deadlock.webp" alt="Deadlock" />
+                        <figcaption class="agent-name">Deadlock</figcaption>
+                        <span class="agent-role">Sentinela</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 8. Fade -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/clove.webp" alt="Clove" />
-                      <figcaption class="agent-name">Clove</figcaption>
-                      <span class="agent-role">Controlador</span>
-                    </figure>
+                    <input type="checkbox" name="qAgents" id="aFade" value="Fade" class="d-none" />
+                    <label for="aFade" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/fade.webp" alt="Fade" />
+                        <figcaption class="agent-name">Fade</figcaption>
+                        <span class="agent-role">Iniciador</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 9. Gekko -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/raze.webp" alt="Raze" />
-                      <figcaption class="agent-name">Raze</figcaption>
-                      <span class="agent-role">Duelista</span>
-                    </figure>
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aGekko"
+                      value="Gekko"
+                      class="d-none"
+                    />
+                    <label for="aGekko" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/gekko.webp" alt="Gekko" />
+                        <figcaption class="agent-name">Gekko</figcaption>
+                        <span class="agent-role">Iniciador</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 10. Harbor -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/iso.webp" alt="Iso" />
-                      <figcaption class="agent-name">Iso</figcaption>
-                      <span class="agent-role">Duelista</span>
-                    </figure>
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aHarbor"
+                      value="Harbor"
+                      class="d-none"
+                    />
+                    <label for="aHarbor" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/harbor.webp" alt="Harbor" />
+                        <figcaption class="agent-name">Harbor</figcaption>
+                        <span class="agent-role">Controlador</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 11. Iso -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/phoenix.webp" alt="Phoenix" />
-                      <figcaption class="agent-name">Phoenix</figcaption>
-                      <span class="agent-role">Duelista</span>
-                    </figure>
+                    <input type="checkbox" name="qAgents" id="aIso" value="Iso" class="d-none" />
+                    <label for="aIso" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/iso.webp" alt="Iso" />
+                        <figcaption class="agent-name">Iso</figcaption>
+                        <span class="agent-role">Duelista</span>
+                      </figure>
+                    </label>
                   </li>
+
+                  <!-- 12. Jett -->
                   <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/sage.webp" alt="Sage" />
-                      <figcaption class="agent-name">Sage</figcaption>
-                      <span class="agent-role">Sentinela</span>
-                    </figure>
+                    <input type="checkbox" name="qAgents" id="aJett" value="Jett" class="d-none" />
+                    <label for="aJett" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/jett.webp" alt="Jett" />
+                        <figcaption class="agent-name">Jett</figcaption>
+                        <span class="agent-role">Duelista</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 13. KAY/O -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aKAYO" value="KAY/O" class="d-none" />
+                    <label for="aKAYO" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/kayo.webp" alt="KAY/O" />
+                        <figcaption class="agent-name">KAY/O</figcaption>
+                        <span class="agent-role">Iniciador</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 14. Killjoy -->
+                  <li class="col">
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aKilljoy"
+                      value="Killjoy"
+                      class="d-none"
+                    />
+                    <label for="aKilljoy" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/killjoy.webp" alt="Killjoy" />
+                        <figcaption class="agent-name">Killjoy</figcaption>
+                        <span class="agent-role">Sentinela</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 15. Miks -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aMiks" value="Miks" class="d-none" />
+                    <label for="aMiks" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/miks.webp" alt="Miks" />
+                        <figcaption class="agent-name">Miks</figcaption>
+                        <span class="agent-role">Controlador</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 16. Neon -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aNeon" value="Neon" class="d-none" />
+                    <label for="aNeon" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/neon.webp" alt="Neon" />
+                        <figcaption class="agent-name">Neon</figcaption>
+                        <span class="agent-role">Duelista</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 17. Omen -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aOmen" value="Omen" class="d-none" />
+                    <label for="aOmen" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/omen.webp" alt="Omen" />
+                        <figcaption class="agent-name">Omen</figcaption>
+                        <span class="agent-role">Controlador</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 18. Phoenix -->
+                  <li class="col">
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aPhoenix"
+                      value="Phoenix"
+                      class="d-none"
+                    />
+                    <label for="aPhoenix" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/phoenix.webp" alt="Phoenix" />
+                        <figcaption class="agent-name">Phoenix</figcaption>
+                        <span class="agent-role">Duelista</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 19. Raze -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aRaze" value="Raze" class="d-none" />
+                    <label for="aRaze" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/raze.webp" alt="Raze" />
+                        <figcaption class="agent-name">Raze</figcaption>
+                        <span class="agent-role">Duelista</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 20. Reyna -->
+                  <li class="col">
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aReyna"
+                      value="Reyna"
+                      class="d-none"
+                    />
+                    <label for="aReyna" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/reyna.webp" alt="Reyna" />
+                        <figcaption class="agent-name">Reyna</figcaption>
+                        <span class="agent-role">Duelista</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 21. Sage -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aSage" value="Sage" class="d-none" />
+                    <label for="aSage" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/sage.webp" alt="Sage" />
+                        <figcaption class="agent-name">Sage</figcaption>
+                        <span class="agent-role">Sentinela</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 22. Skye -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aSkye" value="Skye" class="d-none" />
+                    <label for="aSkye" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/skye.webp" alt="Skye" />
+                        <figcaption class="agent-name">Skye</figcaption>
+                        <span class="agent-role">Iniciador</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 23. Sova -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aSova" value="Sova" class="d-none" />
+                    <label for="aSova" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/sova.webp" alt="Sova" />
+                        <figcaption class="agent-name">Sova</figcaption>
+                        <span class="agent-role">Iniciador</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 24. Tejo -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aTejo" value="Tejo" class="d-none" />
+                    <label for="aTejo" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/tejo.webp" alt="Tejo" />
+                        <figcaption class="agent-name">Tejo</figcaption>
+                        <span class="agent-role">Iniciador</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 25. Veto -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aVeto" value="Veto" class="d-none" />
+                    <label for="aVeto" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/veto.webp" alt="Veto" />
+                        <figcaption class="agent-name">Veto</figcaption>
+                        <span class="agent-role">Sentinela</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 26. Viper -->
+                  <li class="col">
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aViper"
+                      value="Viper"
+                      class="d-none"
+                    />
+                    <label for="aViper" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/viper.webp" alt="Viper" />
+                        <figcaption class="agent-name">Viper</figcaption>
+                        <span class="agent-role">Controlador</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 27. Vyse -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aVyse" value="Vyse" class="d-none" />
+                    <label for="aVyse" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/vyse.webp" alt="Vyse" />
+                        <figcaption class="agent-name">Vyse</figcaption>
+                        <span class="agent-role">Sentinela</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 28. Waylay -->
+                  <li class="col">
+                    <input
+                      type="checkbox"
+                      name="qAgents"
+                      id="aWaylay"
+                      value="Waylay"
+                      class="d-none"
+                    />
+                    <label for="aWaylay" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/waylay.webp" alt="Waylay" />
+                        <figcaption class="agent-name">Waylay</figcaption>
+                        <span class="agent-role">Duelista</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 29. Yoru -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aYoru" value="Yoru" class="d-none" />
+                    <label for="aYoru" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/yoru.webp" alt="Yoru" />
+                        <figcaption class="agent-name">Yoru</figcaption>
+                        <span class="agent-role">Duelista</span>
+                      </figure>
+                    </label>
+                  </li>
+
+                  <!-- 30. Hush -->
+                  <li class="col">
+                    <input type="checkbox" name="qAgents" id="aHush" value="Hush" class="d-none" />
+                    <label for="aHush" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/corvus.webp" alt="Hush" />
+                        <figcaption class="agent-name">Hush</figcaption>
+                        <span class="agent-role">Iniciador</span>
+                      </figure>
+                    </label>
                   </li>
                 </ul>
               </section>
@@ -563,17 +993,14 @@
               <footer class="d-flex flex-column align-items-center mt-2">
                 <button
                   type="button"
-                  class="btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-5"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="Fourth"
                 >
                   Próximo
                 </button>
                 <button
                   type="button"
-                  class="btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-3"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
                 >
                   Voltar à etapa anterior
                 </button>
@@ -618,32 +1045,14 @@
 
                 <ul class="row row-cols-4 g-2 list-unstyled mb-0">
                   <li class="col">
-                    <figure class="agent-card-item selected mb-0">
-                      <span class="agent-check-badge red">✓</span>
-                      <img class="agent-avatar" src="img/agents/reyna.webp" alt="Reyna" />
-                      <figcaption class="agent-name">Reyna</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="agent-card-item selected mb-0">
-                      <span class="agent-check-badge red">✓</span>
-                      <img class="agent-avatar" src="img/agents/omen.webp" alt="Omen" />
-                      <figcaption class="agent-name">Omen</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/jett.webp" alt="Jett" />
-                      <figcaption class="agent-name">Jett</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/viper.webp" alt="Viper" />
-                      <figcaption class="agent-name">Viper</figcaption>
-                    </figure>
+                    <input type="checkbox" name="pAgents" id="pOmen" value="Omen" class="d-none" />
+                    <label for="pOmen" class="w-100 mb-0">
+                      <figure class="agent-card-item mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/omen.webp" alt="Omen" />
+                        <figcaption class="agent-name">Omen</figcaption>
+                      </figure>
+                    </label>
                   </li>
                 </ul>
               </section>
@@ -666,32 +1075,14 @@
 
                 <ul class="row row-cols-4 g-2 list-unstyled mb-0">
                   <li class="col">
-                    <figure class="agent-card-item favorite mb-0">
-                      <span class="agent-check-badge">★</span>
-                      <img class="agent-avatar" src="img/agents/reyna.webp" alt="Reyna" />
-                      <figcaption class="agent-name">Reyna</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/omen.webp" alt="Omen" />
-                      <figcaption class="agent-name">Omen</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/jett.webp" alt="Jett" />
-                      <figcaption class="agent-name">Jett</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"></span>
-                      <img class="agent-avatar" src="img/agents/viper.webp" alt="Viper" />
-                      <figcaption class="agent-name">Viper</figcaption>
-                    </figure>
+                    <input type="radio" name="fAgent" id="fReyna" value="Reyna" class="d-none" />
+                    <label for="fReyna" class="w-100 mb-0">
+                      <figure class="agent-card-item favorite mb-0">
+                        <span class="agent-check-badge"></span>
+                        <img class="agent-avatar" src="img/agents/reyna.webp" alt="Reyna" />
+                        <figcaption class="agent-name">Reyna</figcaption>
+                      </figure>
+                    </label>
                   </li>
                 </ul>
               </section>
@@ -699,17 +1090,14 @@
               <footer class="d-flex flex-column align-items-center mt-2">
                 <button
                   type="button"
-                  class="btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-6"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="Fifty"
                 >
                   Próximo
                 </button>
                 <button
                   type="button"
-                  class="btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-4"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
                 >
                   Voltar à etapa anterior
                 </button>
@@ -744,13 +1132,27 @@
                   <h3 class="fs-6 fw-bold mb-0">Dias ativos</h3>
                 </header>
                 <nav class="d-flex justify-content-between gap-1 w-100">
-                  <button type="button" class="btn-day-pill">Seg</button>
-                  <button type="button" class="btn-day-pill">Ter</button>
-                  <button type="button" class="btn-day-pill">Qua</button>
-                  <button type="button" class="btn-day-pill">Qui</button>
-                  <button type="button" class="btn-day-pill active">Sex</button>
-                  <button type="button" class="btn-day-pill active">Sáb</button>
-                  <button type="button" class="btn-day-pill active">Dom</button>
+                  <label class="btn-day-pill" for="Seg">
+                    <input type="checkbox" name="days" id="Seg" value="Seg" class="d-none" />Seg
+                  </label>
+                  <label class="btn-day-pill" for="Ter">
+                    <input type="checkbox" name="days" id="Ter" value="Ter" class="d-none" />Ter
+                  </label>
+                  <label class="btn-day-pill" for="Qua">
+                    <input type="checkbox" name="days" id="Qua" value="Qua" class="d-none" />Qua
+                  </label>
+                  <label class="btn-day-pill" for="Qui">
+                    <input type="checkbox" name="days" id="Qui" value="Qui" class="d-none" />Qui
+                  </label>
+                  <label class="btn-day-pill" for="Sex">
+                    <input type="checkbox" name="days" id="Sex" value="Sex" class="d-none" />Sex
+                  </label>
+                  <label class="btn-day-pill" for="Sab">
+                    <input type="checkbox" name="days" id="Sab" value="Sab" class="d-none" />Sab
+                  </label>
+                  <label class="btn-day-pill" for="Dom">
+                    <input type="checkbox" name="days" id="Dom" value="Dom" class="d-none" />Dom
+                  </label>
                 </nav>
               </section>
 
@@ -764,28 +1166,46 @@
                 <p class="section-desc small text-muted-custom">Faixa horária habitual:</p>
                 <ul class="row row-cols-2 g-2 list-unstyled mb-0">
                   <li class="col">
-                    <div class="slot-card-item">
+                    <input type="checkbox" name="times" id="Man" value="Man" class="d-none" />
+                    <label for="Man" class="slot-card-item w-100 mb-0">
                       <p class="slot-name">Manhã</p>
                       <span class="slot-time">08h - 12h</span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col">
-                    <div class="slot-card-item">
+                    <input type="checkbox" name="times" id="Tar" value="Tar" class="d-none" />
+                    <label for="Tar" class="slot-card-item w-100 mb-0">
                       <p class="slot-name">Tarde</p>
                       <span class="slot-time">13h - 18h</span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col">
-                    <div class="slot-card-item active">
+                    <input
+                      type="checkbox"
+                      name="times"
+                      id="Noi"
+                      value="Noi"
+                      class="d-none"
+                      checked
+                    />
+                    <label for="Noi" class="slot-card-item w-100 mb-0">
                       <p class="slot-name">Noite</p>
                       <span class="slot-time">19h - 00h</span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col">
-                    <div class="slot-card-item active">
+                    <input
+                      type="checkbox"
+                      name="times"
+                      id="Mad"
+                      value="Mad"
+                      class="d-none"
+                      checked
+                    />
+                    <label for="Mad" class="slot-card-item w-100 mb-0">
                       <p class="slot-name">Madrugada</p>
                       <span class="slot-time">00h - 05h</span>
-                    </div>
+                    </label>
                   </li>
                 </ul>
               </section>
@@ -799,47 +1219,64 @@
                 </header>
                 <ul class="row row-cols-3 g-2 list-unstyled mb-0">
                   <li class="col">
-                    <div class="comm-card-item active">
+                    <input
+                      type="checkbox"
+                      name="communication"
+                      id="Voip"
+                      value="Voip"
+                      class="d-none"
+                    />
+                    <label for="Voip" class="comm-card-item">
                       <i class="bi bi-mic-fill"></i>
                       <p class="comm-name">Microfone</p>
-                    </div>
+                    </label>
                   </li>
                   <li class="col">
-                    <div class="comm-card-item active">
+                    <input
+                      type="checkbox"
+                      name="communication"
+                      id="Discord"
+                      value="Discord"
+                      class="d-none"
+                    />
+                    <label for="Discord" class="comm-card-item">
                       <i class="bi bi-discord"></i>
                       <p class="comm-name">Discord Call</p>
-                    </div>
+                    </label>
                   </li>
                   <li class="col">
-                    <div class="comm-card-item">
+                    <input
+                      type="checkbox"
+                      name="communication"
+                      id="Chat"
+                      value="Chat"
+                      class="d-none"
+                    />
+                    <label for="Chat" class="comm-card-item">
                       <i class="bi bi-chat-dots-fill"></i>
                       <p class="comm-name">Chat/ping</p>
-                    </div>
+                    </label>
                   </li>
                 </ul>
               </section>
-
               <footer class="d-flex flex-column align-items-center mt-2">
-                <a
-                  href="login.html"
+                <input
+                  type="submit"
                   class="btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow text-decoration-none"
                   role="button"
-                >
-                  Finalizar
-                </a>
+                  value="Finalizar"
+                />
                 <button
                   type="button"
-                  class="btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
-                  data-bs-toggle="pill"
-                  data-bs-target="#step-5"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
                 >
                   Voltar à etapa anterior
                 </button>
               </footer>
             </div>
           </article>
-          <!-- #endregion -->
-        </div>
+        </form>
+        <!-- #endregion -->
       </section>
     </main>
     <!-- #endregion -->
@@ -861,5 +1298,7 @@
     <!-- #endregion -->
 
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="node_modules/jquery/dist/jquery.min.js"></script>
+    <script src="./js/script.js"></script>
   </body>
 </html>

@@ -571,23 +571,27 @@ body {
     background-color: rgba($color-input-bg, 0.9);
     border-color: rgba($color-btn-entrar, 0.4);
   }
+}
+input[name='rank']:checked + label .rank-card-item {
+  background: radial-gradient(
+    circle at center,
+    rgba($color-primaria, 0.35) 0%,
+    rgba($color-primaria, 0.12) 100%
+  );
+  border-color: $color-primaria;
+  box-shadow:
+    0 0 1rem rgba($color-primaria, 0.55),
+    inset 0 0 0 0.0625rem $color-primaria; // Reforça a borda sem deslocar o layout
+  transform: translateY(-0.1875rem) scale(1.03);
 
-  &.selected,
-  &.active {
-    background: radial-gradient(
-      circle at center,
-      rgba($color-secundaria, 0.35) 0%,
-      rgba($color-fundo, 0.95) 100%
-    );
-    border-color: $color-primaria;
-    box-shadow: 0 0 0.875rem rgba($color-primaria, 0.35);
+  img {
+    filter: drop-shadow(0 0 0.4rem rgba($color-primaria, 0.7));
+  }
 
-    .rank-name {
-      color: $color-destaque;
-    }
+  .rank-name {
+    text-shadow: 0 0 0.5rem rgba($color-primaria, 0.4);
   }
 }
-
 .tier-division-bar {
   display: inline-flex;
   align-items: center;
@@ -624,16 +628,33 @@ body {
     &:hover {
       border-color: $color-btn-entrar;
     }
-
-    &.active {
-      background-color: $color-primaria;
-      border-color: $color-primaria;
-      color: $color-destaque;
-      box-shadow: 0 0 0.5rem $color-btn-entrar-glow;
-    }
   }
 }
+.btn-division {
+  cursor: pointer;
+  transition: all 0.2s ease;
 
+  &:has(input[name='sub']:checked) {
+    background: radial-gradient(
+      circle at center,
+      rgba($color-primaria, 0.35) 0%,
+      rgba($color-primaria, 0.12) 100%
+    );
+    border-color: $color-primaria;
+    color: $color-primaria;
+    box-shadow:
+      0 0 1rem rgba($color-primaria, 0.55),
+      inset 0 0 0 0.0625rem $color-primaria;
+    transform: translateY(-0.1875rem) scale(1.03);
+  }
+
+  // Opcional: visual apagado quando o usuário escolhe Radiante e desabilita os botões
+  &:has(input[name='sub']:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
 .role-card-item {
   background-color: $color-fundo;
   border: 0.0625rem solid $color-card-border;

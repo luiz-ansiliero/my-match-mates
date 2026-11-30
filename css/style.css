@@ -12306,13 +12306,18 @@ body {
   background-color: rgba(25, 32, 43, 0.9);
   border-color: rgba(255, 82, 92, 0.4);
 }
-.rank-card-item.selected, .rank-card-item.active {
-  background: radial-gradient(circle at center, rgba(186, 59, 70, 0.35) 0%, rgba(13, 20, 30, 0.95) 100%);
+
+input[name=rank]:checked + label .rank-card-item {
+  background: radial-gradient(circle at center, rgba(255, 70, 84, 0.35) 0%, rgba(255, 70, 84, 0.12) 100%);
   border-color: #ff4654;
-  box-shadow: 0 0 0.875rem rgba(255, 70, 84, 0.35);
+  box-shadow: 0 0 1rem rgba(255, 70, 84, 0.55), inset 0 0 0 0.0625rem #ff4654;
+  transform: translateY(-0.1875rem) scale(1.03);
 }
-.rank-card-item.selected .rank-name, .rank-card-item.active .rank-name {
-  color: #ffffff;
+input[name=rank]:checked + label .rank-card-item img {
+  filter: drop-shadow(0 0 0.4rem rgba(255, 70, 84, 0.7));
+}
+input[name=rank]:checked + label .rank-card-item .rank-name {
+  text-shadow: 0 0 0.5rem rgba(255, 70, 84, 0.4);
 }
 
 .tier-division-bar {
@@ -12349,11 +12354,22 @@ body {
 .tier-division-bar .btn-division:hover {
   border-color: #ff525c;
 }
-.tier-division-bar .btn-division.active {
-  background-color: #ff4654;
+
+.btn-division {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-division:has(input[name=sub]:checked) {
+  background: radial-gradient(circle at center, rgba(255, 70, 84, 0.35) 0%, rgba(255, 70, 84, 0.12) 100%);
   border-color: #ff4654;
-  color: #ffffff;
-  box-shadow: 0 0 0.5rem rgba(255, 82, 92, 0.73);
+  color: #ff4654;
+  box-shadow: 0 0 1rem rgba(255, 70, 84, 0.55), inset 0 0 0 0.0625rem #ff4654;
+  transform: translateY(-0.1875rem) scale(1.03);
+}
+.btn-division:has(input[name=sub]:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .role-card-item {
