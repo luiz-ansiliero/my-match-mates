@@ -29,17 +29,22 @@ export async function loadRanks(): Promise<tiers[] | null> {
 interface agents {
   displayName: string;
   displayIcon: string | null;
+  role: {
+    displayName: string;
+  };
 }
 
-export async function loadAgents() {
+export async function loadAgents(): Promise<agents[] | null> {
   const agentsDataAPI = localStorage.getItem('agents');
   if (agentsDataAPI !== null) {
     return JSON.parse(agentsDataAPI);
   }
-  const response = await fetch('ttps://valorant-api.com/v1/agents?language=pt-BR');
+  const response = await fetch(
+    'https://valorant-api.com/v1/agents?language=pt-BR&isPlayableCharacter=true',
+  );
   const agentsFromAPI = await response.json();
   let filtredAgents: agents[] = [];
-  for (let i: number = 0; agentsFromAPI.data.length; i++) {
+  for (let i: number = 0; i < agentsFromAPI.data.length; i++) {
     filtredAgents.push(agentsFromAPI.data[i]);
   }
   localStorage.setItem('agents', JSON.stringify(filtredAgents));

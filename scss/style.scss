@@ -734,7 +734,46 @@ input[name='rank']:checked + label .rank-card-item {
     border-radius: 0.25rem;
   }
 }
+#cad-aAgents {
+  input[name='aAgents']:checked + label .agent-card-item {
+    background: radial-gradient(
+      circle at center,
+      rgba($color-primaria, 0.35) 0%,
+      rgba($color-primaria, 0.12) 100%
+    );
+    border-color: $color-primaria;
+    color: $color-primaria;
+    box-shadow:
+      0 0 1rem rgba($color-primaria, 0.55),
+      inset 0 0 0 0.0625rem $color-primaria;
+    transform: translateY(-0.1875rem) scale(1.03);
 
+    .agent-check-badge {
+      background-color: $color-primaria;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+  }
+
+  input[name='aAgents']:disabled + label .agent-card-item {
+    opacity: 0.4;
+    filter: grayscale(85%);
+    border-color: $color-card-border;
+    background-color: $color-fundo;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+
+    &:hover {
+      border-color: $color-card-border;
+      transform: none;
+    }
+
+    .agent-check-badge {
+      opacity: 0.5;
+    }
+  }
+}
 .agent-card-item {
   position: relative;
   background-color: $color-fundo;
@@ -805,21 +844,6 @@ input[name='rank']:checked + label .rank-card-item {
   &:hover {
     border-color: rgba($color-btn-entrar, 0.5);
     transform: translateY(-0.0625rem);
-  }
-
-  &.selected,
-  &.preferred {
-    background: linear-gradient(
-      180deg,
-      rgba($color-primaria, 0.15) 0%,
-      rgba($color-fundo, 0.95) 100%
-    );
-    border-color: $color-primaria;
-  }
-
-  &.favorite {
-    border-color: $color-gold;
-    box-shadow: 0 0 0.875rem $color-gold-glow;
   }
 }
 // #endregion

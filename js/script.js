@@ -63,10 +63,12 @@
       if (agentsDataAPI !== null) {
         return JSON.parse(agentsDataAPI);
       }
-      const response = yield fetch("ttps://valorant-api.com/v1/agents?language=pt-BR");
+      const response = yield fetch(
+        "https://valorant-api.com/v1/agents?language=pt-BR&isPlayableCharacter=true"
+      );
       const agentsFromAPI = yield response.json();
       let filtredAgents = [];
-      for (let i = 0; agentsFromAPI.data.length; i++) {
+      for (let i = 0; i < agentsFromAPI.data.length; i++) {
         filtredAgents.push(agentsFromAPI.data[i]);
       }
       localStorage.setItem("agents", JSON.stringify(filtredAgents));
@@ -173,7 +175,7 @@
             rankCadlaod();
           }
           if (iTab === 4 && !loadEventAgents) {
-            loadAgents();
+            loadCadAgents();
           }
         });
         $(".back").on("click", function() {
@@ -251,7 +253,7 @@
             $("#passVal3").find(".check-icon").text("\u2713").addClass("bg-primary");
           } else {
             userInput.setCustomValidity("Senha n\xE3o tem n\xFAmeros");
-            $("#passVal3").removeClass("text-primary fw-bold").addClass("text-secondary");
+            $("#passVal3").removeClass("text-primary fw-bold").addClass("text-secondarydisplayName");
             $("#passVal3").find(".check-icon").text("\u2715").removeClass("bg-primary");
             $("#cad-password").removeClass("bg-warning").addClass("bg-primary");
           }
@@ -365,7 +367,6 @@
           attButtonStep3();
         });
         $("input[name='roles']").on("change", function() {
-          const userInput = $("input[name='roles']")[0];
           let marked = $("input[name='roles']:checked").length;
           if (marked == 2) {
             $("input[name='roles']:not(:checked)").prop("disabled", true);
@@ -373,6 +374,42 @@
             $("input[name='roles']:not(:checked)").prop("disabled", false);
           }
           attButtonStep3();
+        });
+        function loadCadAgents() {
+          return __async(this, null, function* () {
+            const list = $("#cad-aAgents")[0];
+            const agents = yield loadAgents();
+            if (!agents) return;
+            for (const agent of agents) {
+              const append = `<li class="col">
+                        <input
+                          type="checkbox"
+                          name="aAgents"
+                          id="${agent.displayName.toUpperCase()}"
+                          value="${agent.displayName.toUpperCase()}"
+                          class="d-none"
+                        />
+                        <label for="${agent.displayName.toUpperCase()}" class="w-100 mb-0">
+                          <figure class="agent-card-item mb-0">
+                            <span class="agent-check-badge"></span>
+                            <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
+                            <figcaption class="agent-name">${agent.displayName}</figcaption>
+                            <span class="agent-role">${agent.role.displayName}</span>
+                          </figure>
+                        </label>
+                      </li>`;
+              $(list).append(append);
+            }
+            loadEventAgents = true;
+          });
+        }
+        $(document).on("change", "input[name='aAgents']", function() {
+          let userInput = $("input[name='aAgents']:checked").length;
+          if (userInput === 8) {
+            $("input[name='aAgents']:not(:checked)").prop("disabled", true);
+          } else {
+            $("input[name='aAgents']:not(:checked)").prop("disabled", false);
+          }
         });
         $("#form-cadastro").on("submit", function(event) {
           event.preventDefault();

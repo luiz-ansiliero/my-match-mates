@@ -127,7 +127,7 @@ $(function () {
       rankCadlaod();
     }
     if (iTab === 4 && !loadEventAgents) {
-      loadAgents();
+      loadCadAgents();
     }
   });
   $('.back').on('click', function () {
@@ -210,7 +210,7 @@ $(function () {
       $('#passVal3').find('.check-icon').text('✓').addClass('bg-primary');
     } else {
       userInput.setCustomValidity('Senha não tem números');
-      $('#passVal3').removeClass('text-primary fw-bold').addClass('text-secondary');
+      $('#passVal3').removeClass('text-primary fw-bold').addClass('text-secondarydisplayName');
       $('#passVal3').find('.check-icon').text('✕').removeClass('bg-primary');
       $('#cad-password').removeClass('bg-warning').addClass('bg-primary');
     }
@@ -297,6 +297,7 @@ $(function () {
     attButtonStep2(isValid);
   });
   //#endregion//
+  //#region[rgba(241, 196, 15, 0.15)] Cadastro Passo 3 - Matchmaking e Funções//
   function attButtonStep3() {
     const rankInput = $("input[name='rank']")[0] as HTMLInputElement;
     const subInput = $("input[name='sub']")[0] as HTMLInputElement;
@@ -326,7 +327,6 @@ $(function () {
     }
     loadEventRanks = true;
   }
-
   $(document).on('change', "input[name='rank']", function () {
     const userInput = $("input[name='rank']:checked")[0] as HTMLInputElement;
     if (userInput.value === 'RADIANTE') {
@@ -340,7 +340,6 @@ $(function () {
     attButtonStep3();
   });
   $("input[name='roles']").on('change', function () {
-    const userInput = $("input[name='roles']")[0] as HTMLInputElement;
     let marked = $("input[name='roles']:checked").length;
     if (marked == 2) {
       $("input[name='roles']:not(:checked)").prop('disabled', true);
@@ -349,6 +348,42 @@ $(function () {
     }
     attButtonStep3();
   });
+
+  async function loadCadAgents() {
+    const list: HTMLUListElement = $('#cad-aAgents')[0] as HTMLUListElement;
+    const agents = await loadAgents();
+    if (!agents) return;
+    for (const agent of agents) {
+      const append = `<li class="col">
+                        <input
+                          type="checkbox"
+                          name="aAgents"
+                          id="${agent.displayName.toUpperCase()}"
+                          value="${agent.displayName.toUpperCase()}"
+                          class="d-none"
+                        />
+                        <label for="${agent.displayName.toUpperCase()}" class="w-100 mb-0">
+                          <figure class="agent-card-item mb-0">
+                            <span class="agent-check-badge"></span>
+                            <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
+                            <figcaption class="agent-name">${agent.displayName}</figcaption>
+                            <span class="agent-role">${agent.role.displayName}</span>
+                          </figure>
+                        </label>
+                      </li>`;
+      $(list).append(append);
+    }
+    loadEventAgents = true;
+  }
+  $(document).on('change', "input[name='aAgents']", function () {
+    let userInput = $("input[name='aAgents']:checked").length;
+    if (userInput === 8) {
+      $("input[name='aAgents']:not(:checked)").prop('disabled', true);
+    } else {
+      $("input[name='aAgents']:not(:checked)").prop('disabled', false);
+    }
+  });
+  //#endregion//
   $('#form-cadastro').on('submit', function (event: JQuery.SubmitEvent) {
     event.preventDefault();
 

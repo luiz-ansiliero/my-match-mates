@@ -12436,6 +12436,35 @@ input[name=rank]:checked + label .rank-card-item .rank-name {
   border-radius: 0.25rem;
 }
 
+#cad-aAgents input[name=aAgents]:checked + label .agent-card-item {
+  background: radial-gradient(circle at center, rgba(255, 70, 84, 0.35) 0%, rgba(255, 70, 84, 0.12) 100%);
+  border-color: #ff4654;
+  color: #ff4654;
+  box-shadow: 0 0 1rem rgba(255, 70, 84, 0.55), inset 0 0 0 0.0625rem #ff4654;
+  transform: translateY(-0.1875rem) scale(1.03);
+}
+#cad-aAgents input[name=aAgents]:checked + label .agent-card-item .agent-check-badge {
+  background-color: #ff4654;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+#cad-aAgents input[name=aAgents]:disabled + label .agent-card-item {
+  opacity: 0.4;
+  filter: grayscale(85%);
+  border-color: rgba(255, 255, 255, 0.07);
+  background-color: #0d141e;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+#cad-aAgents input[name=aAgents]:disabled + label .agent-card-item:hover {
+  border-color: rgba(255, 255, 255, 0.07);
+  transform: none;
+}
+#cad-aAgents input[name=aAgents]:disabled + label .agent-card-item .agent-check-badge {
+  opacity: 0.5;
+}
+
 .agent-card-item {
   position: relative;
   background-color: #0d141e;
@@ -12499,14 +12528,6 @@ input[name=rank]:checked + label .rank-card-item .rank-name {
 .agent-card-item:hover {
   border-color: rgba(255, 82, 92, 0.5);
   transform: translateY(-0.0625rem);
-}
-.agent-card-item.selected, .agent-card-item.preferred {
-  background: linear-gradient(180deg, rgba(255, 70, 84, 0.15) 0%, rgba(13, 20, 30, 0.95) 100%);
-  border-color: #ff4654;
-}
-.agent-card-item.favorite {
-  border-color: #ffd700;
-  box-shadow: 0 0 0.875rem rgba(255, 215, 0, 0.75);
 }
 
 .btn-day-pill {
