@@ -648,7 +648,6 @@ input[name='rank']:checked + label .rank-card-item {
     transform: translateY(-0.1875rem) scale(1.03);
   }
 
-  // Opcional: visual apagado quando o usuário escolhe Radiante e desabilita os botões
   &:has(input[name='sub']:disabled) {
     opacity: 0.4;
     cursor: not-allowed;
@@ -690,14 +689,21 @@ input[name='rank']:checked + label .rank-card-item {
   }
 
   &.active,
-  &.selected {
-    background-color: $color-primaria;
+  &:has(input[name='roles']:checked) {
+    background: radial-gradient(
+      circle at center,
+      rgba($color-primaria, 0.35) 0%,
+      rgba($color-primaria, 0.12) 100%
+    );
     border-color: $color-primaria;
-    box-shadow: 0 0 0.75rem rgba($color-primaria, 0.35);
+    color: $color-primaria;
+    box-shadow:
+      0 0 1rem rgba($color-primaria, 0.55),
+      inset 0 0 0 0.0625rem $color-primaria;
+    transform: translateY(-0.1875rem) scale(1.03);
 
     .check-circle {
-      background-color: $color-destaque;
-      border-color: $color-destaque;
+      background-color: $color-primaria;
       color: $color-primaria;
       font-size: 0.8125rem;
       font-weight: 700;

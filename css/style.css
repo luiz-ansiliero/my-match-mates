@@ -12403,14 +12403,15 @@ input[name=rank]:checked + label .rank-card-item .rank-name {
 .role-card-item:hover {
   border-color: rgba(255, 82, 92, 0.5);
 }
-.role-card-item.active, .role-card-item.selected {
-  background-color: #ff4654;
+.role-card-item.active, .role-card-item:has(input[name=roles]:checked) {
+  background: radial-gradient(circle at center, rgba(255, 70, 84, 0.35) 0%, rgba(255, 70, 84, 0.12) 100%);
   border-color: #ff4654;
-  box-shadow: 0 0 0.75rem rgba(255, 70, 84, 0.35);
+  color: #ff4654;
+  box-shadow: 0 0 1rem rgba(255, 70, 84, 0.55), inset 0 0 0 0.0625rem #ff4654;
+  transform: translateY(-0.1875rem) scale(1.03);
 }
-.role-card-item.active .check-circle, .role-card-item.selected .check-circle {
-  background-color: #ffffff;
-  border-color: #ffffff;
+.role-card-item.active .check-circle, .role-card-item:has(input[name=roles]:checked) .check-circle {
+  background-color: #ff4654;
   color: #ff4654;
   font-size: 0.8125rem;
   font-weight: 700;
