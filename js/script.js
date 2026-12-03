@@ -1,18 +1,27 @@
 "use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
 class user {
-    username = '';
-    password = '';
-    riotID = '';
-    rank = '';
-    sRank = '';
-    roles = [];
-    qAgents = [];
-    pAgents = [];
-    fAgent = '';
-    aDays = [];
-    aTimes = [];
-    communication = [];
     constructor(username, password, riotID, rank, sRank, roles, qAgents, pAgents, fAgent, aDays, aTimes, communication) {
+        this.username = '';
+        this.password = '';
+        this.riotID = '';
+        this.rank = '';
+        this.sRank = '';
+        this.roles = [];
+        this.qAgents = [];
+        this.pAgents = [];
+        this.fAgent = '';
+        this.aDays = [];
+        this.aTimes = [];
+        this.communication = [];
         this.username = username;
         this.password = password;
         this.riotID = riotID;
@@ -55,7 +64,7 @@ class user {
             '\n' +
             this.pAgents.join(', ') +
             '\n' +
-            this.fAgent.join(', ') +
+            this.fAgent +
             '\n' +
             this.aDays.join(', ') +
             '\n' +
@@ -64,38 +73,72 @@ class user {
             this.communication.join(', '));
     }
 }
-//#region[#000] LoadEvents//
-async function loadRanks() {
-    const list = $('#ranklist')[0];
-    const response = await fetch(`https://valorant-api.com/v1/competitivetiers?language=pt-BR`);
-    const ranksFromAPI = await response.json();
-    const tiers = ranksFromAPI.data[ranksFromAPI.data.length - 1]?.tiers;
-    if (!tiers)
-        return;
-    for (let i = 3; i <= 27; i += 3) {
-        const rank = tiers[i];
-        const append = `<li class="col">
-                    <input type="radio" name="rank" class="d-none" id="${rank?.divisionName.toLowerCase()}" value="${rank?.divisionName}" required/>
-                    <label for="${rank?.divisionName.toLowerCase()}" class="w-100 mb-0">
-                      <figure class="rank-card-item mb-0">
-                        <img src="${rank?.largeIcon}" alt="${rank?.divisionName.toLowerCase()}" />
-                        <figcaption class="rank-name">${rank?.divisionName}</figcaption>
-                      </figure>
-                    </label>
-                  </li>`;
-        $(list).append(append);
-    }
+function loadRanks() {
+    return __awaiter(this, void 0, void 0, function* () {
+        var _a;
+        const raksDataAPI = localStorage.getItem('ranks');
+        if (raksDataAPI !== null) {
+            return JSON.parse(raksDataAPI);
+        }
+        const response = yield fetch(`https://valorant-api.com/v1/competitivetiers?language=pt-BR`);
+        const ranksFromAPI = yield response.json();
+        const tiers = (_a = ranksFromAPI.data[ranksFromAPI.data.length - 1]) === null || _a === void 0 ? void 0 : _a.tiers;
+        const filtredRanks = [];
+        if (!tiers)
+            return null;
+        for (let i = 3; i <= 27; i += 3) {
+            filtredRanks.push(tiers[i]);
+        }
+        localStorage.setItem('ranks', JSON.stringify(filtredRanks));
+        return filtredRanks;
+    });
+}
+function loadAgents() {
+    return __awaiter(this, void 0, void 0, function* () {
+        const agentsDataAPI = localStorage.getItem('agents');
+        if (agentsDataAPI !== null) {
+            return JSON.parse(agentsDataAPI);
+        }
+        const response = yield fetch('ttps://valorant-api.com/v1/agents?language=pt-BR');
+        const agentsFromAPI = yield response.json();
+        let filtredAgents = [];
+        for (let i = 0; agentsFromAPI.data.length; i++) {
+            filtredAgents.push(agentsFromAPI.data[i]);
+        }
+        localStorage.setItem('agents', JSON.stringify(filtredAgents));
+        return filtredAgents;
+    });
 }
 //#endregion//
 $(function () {
+    let loadEventRanks = false;
+    function ranklaod() {
+        return __awaiter(this, void 0, void 0, function* () {
+            const list = $('#ranklist')[0];
+            const ranks = yield loadRanks();
+            if (!ranks)
+                return;
+            for (const rank of ranks) {
+                const append = `<li class="col">
+                            <input type="radio" name="rank" class="d-none" id="${rank.divisionName.toLowerCase()}" value="${rank.divisionName}" required/>
+                            <label for="${rank.divisionName.toLowerCase()}" class="w-100 mb-0">
+                              <figure class="rank-card-item mb-0">
+                                <img src="${rank.largeIcon}" alt="${rank.divisionName.toLowerCase()}" />
+                                <figcaption class="rank-name">${rank.divisionName}</figcaption>
+                              </figure>
+                            </label>
+                          </li>`;
+                $(list).append(append);
+            }
+            loadEventRanks = true;
+        });
+    }
     let iTab = 1;
     $('.next').on('click', function () {
         iTab++;
         $(`#tab-${iTab}`).trigger('click');
-        let loadEventRanks = false;
         if (iTab === 3 && !loadEventRanks) {
-            loadRanks();
-            loadEventRanks = true;
+            ranklaod();
         }
     });
     $('.back').on('click', function () {
@@ -113,37 +156,41 @@ $(function () {
             $('#first').prop('disabled', true);
         }
     }
-    $('#cad-username').on('input', async function () {
-        const userInput = $('#cad-username')[0];
-        userInput.setCustomValidity('');
-        async function isDisponivel() {
-            const response = await fetch(`http://localhost:3000/users?username=${userInput.value.trim().toLowerCase()}`);
-            const users = await response.json();
-            return users.length === 0;
-        }
-        if (userInput.validity.valid) {
-            $('.patrnvalid').removeClass('text-secondary').addClass('fw-bold text-primary');
-            $('.patrnvalid').find('.check-icon').text('✓').addClass('bg-primary');
-            if (await isDisponivel()) {
-                $('#isdisp').removeClass('text-secondary').addClass('fw-bold text-primary');
-                $('#isdisp').find('.check-icon').text('✓').addClass('bg-primary');
-                $('#cad-username').removeClass('bg-primary').addClass('bg-warning');
+    $('#cad-username').on('input', function () {
+        return __awaiter(this, void 0, void 0, function* () {
+            const userInput = $('#cad-username')[0];
+            userInput.setCustomValidity('');
+            function isDisponivel() {
+                return __awaiter(this, void 0, void 0, function* () {
+                    const response = yield fetch(`http://localhost:3000/users?username=${userInput.value.trim().toLowerCase()}`);
+                    const users = yield response.json();
+                    return users.length === 0;
+                });
+            }
+            if (userInput.validity.valid) {
+                $('.patrnvalid').removeClass('text-secondary').addClass('fw-bold text-primary');
+                $('.patrnvalid').find('.check-icon').text('✓').addClass('bg-primary');
+                if (yield isDisponivel()) {
+                    $('#isdisp').removeClass('text-secondary').addClass('fw-bold text-primary');
+                    $('#isdisp').find('.check-icon').text('✓').addClass('bg-primary');
+                    $('#cad-username').removeClass('bg-primary').addClass('bg-warning');
+                }
+                else {
+                    $('#isdisp').removeClass('text-primary fw-bold').addClass('text-secondary');
+                    $('#isdisp').find('.check-icon').text('✕').removeClass('bg-primary');
+                    $('#cad-username').removeClass('bg-warning').addClass('bg-primary');
+                    userInput.setCustomValidity('User already exists');
+                }
             }
             else {
+                $('#cad-username').removeClass('bg-warning').addClass('bg-primary');
+                $('.patrnvalid').removeClass('text-primary fw-bold').addClass('text-secondary');
+                $('.patrnvalid').find('.check-icon').text('✕').removeClass('bg-primary');
                 $('#isdisp').removeClass('text-primary fw-bold').addClass('text-secondary');
                 $('#isdisp').find('.check-icon').text('✕').removeClass('bg-primary');
-                $('#cad-username').removeClass('bg-warning').addClass('bg-primary');
-                userInput.setCustomValidity('User already exists');
             }
-        }
-        else {
-            $('#cad-username').removeClass('bg-warning').addClass('bg-primary');
-            $('.patrnvalid').removeClass('text-primary fw-bold').addClass('text-secondary');
-            $('.patrnvalid').find('.check-icon').text('✕').removeClass('bg-primary');
-            $('#isdisp').removeClass('text-primary fw-bold').addClass('text-secondary');
-            $('#isdisp').find('.check-icon').text('✕').removeClass('bg-primary');
-        }
-        attButtonStep1();
+            attButtonStep1();
+        });
     });
     $('#cad-password').on('input', function () {
         const userInput = $('#cad-password')[0];
@@ -285,6 +332,23 @@ $(function () {
         attButtonStep2();
     });
     //#endregion//
+    function attButtonStep3() {
+        const rankInput = $("input[name='rank']")[0];
+        const subInput = $("input[name='sub']")[0];
+        const rolesInput = $("input[name='roles']")[0];
+        if (rankInput.validity.valid && subInput.validity.valid && rolesInput.validity.valid) {
+            $('#third').prop('disbled', false);
+        }
+        else {
+            $('#third').prop('disbled', true);
+        }
+    }
+    $("input[name='rank']").on('input', function () {
+        const userInput = $("input[name='rank']:checked")[0];
+        if (userInput.value === 'RADIANTE') {
+            $("input[name='sub']").prop('disabled', true).prop('required', false);
+        }
+    });
     $('#form-cadastro').on('submit', function (event) {
         event.preventDefault();
         const USERNAME = String($('#cad-username').val());

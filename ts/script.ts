@@ -137,7 +137,7 @@ class user {
       '\n' +
       this.pAgents.join(', ') +
       '\n' +
-      this.fAgent.join(', ') +
+      this.fAgent +
       '\n' +
       this.aDays.join(', ') +
       '\n' +
@@ -148,50 +148,80 @@ class user {
   }
 }
 //#region[#000] LoadEvents//
-async function loadRanks(): Promise<void> {
-  const list: HTMLUListElement = $('#ranklist')[0] as HTMLUListElement;
-  const response = await fetch(`https://valorant-api.com/v1/competitivetiers?language=pt-BR`);
-  interface tiers {
-    tier: number;
-    divisionName: string;
-    largeIcon: string | null;
-  }
-  interface APIlistRank {
-    status: number;
-    data: {
-      tiers: tiers[];
-    }[];
+interface tiers {
+  tier: number;
+  divisionName: string;
+  largeIcon: string | null;
+}
+interface APIlistRank {
+  status: number;
+  data: {
+    tiers: tiers[];
+  }[];
+}
+async function loadRanks(): Promise<tiers[] | null> {
+  const raksDataAPI = localStorage.getItem('ranks');
+  if (raksDataAPI !== null) {
+    return JSON.parse(raksDataAPI);
   }
 
+  const response = await fetch(`https://valorant-api.com/v1/competitivetiers?language=pt-BR`);
   const ranksFromAPI: APIlistRank = await response.json();
   const tiers = ranksFromAPI.data[ranksFromAPI.data.length - 1]?.tiers;
-  if (!tiers) return;
+  const filtredRanks: tiers[] = [];
+  if (!tiers) return null;
   for (let i: number = 3; i <= 27; i += 3) {
-    const rank = tiers[i];
-    const append = `<li class="col">
-                    <input type="radio" name="rank" class="d-none" id="${rank?.divisionName.toLowerCase()}" value="${rank?.divisionName}" required/>
-                    <label for="${rank?.divisionName.toLowerCase()}" class="w-100 mb-0">
-                      <figure class="rank-card-item mb-0">
-                        <img src="${rank?.largeIcon}" alt="${rank?.divisionName.toLowerCase()}" />
-                        <figcaption class="rank-name">${rank?.divisionName}</figcaption>
-                      </figure>
-                    </label>
-                  </li>`;
-    $(list).append(append);
+    filtredRanks.push(tiers[i] as tiers);
   }
+  localStorage.setItem('ranks', JSON.stringify(filtredRanks));
+  return filtredRanks;
+}
+interface agents {
+  displayName: string;
+  displayIcon: string | null;
+}
+
+async function loadAgents() {
+  const agentsDataAPI = localStorage.getItem('agents');
+  if (agentsDataAPI !== null) {
+    return JSON.parse(agentsDataAPI);
+  }
+  const response = await fetch('ttps://valorant-api.com/v1/agents?language=pt-BR');
+  const agentsFromAPI = await response.json();
+  let filtredAgents: agents[] = [];
+  for (let i: number = 0; agentsFromAPI.data.length; i++) {
+    filtredAgents.push(agentsFromAPI.data[i]);
+  }
+  localStorage.setItem('agents', JSON.stringify(filtredAgents));
+  return filtredAgents;
 }
 //#endregion//
 $(function () {
+  let loadEventRanks: boolean = false;
+  async function ranklaod() {
+    const list: HTMLUListElement = $('#ranklist')[0] as HTMLUListElement;
+    const ranks = await loadRanks();
+    if (!ranks) return;
+    for (const rank of ranks) {
+      const append = `<li class="col">
+                            <input type="radio" name="rank" class="d-none" id="${rank.divisionName.toLowerCase()}" value="${rank.divisionName}" required/>
+                            <label for="${rank.divisionName.toLowerCase()}" class="w-100 mb-0">
+                              <figure class="rank-card-item mb-0">
+                                <img src="${rank.largeIcon}" alt="${rank.divisionName.toLowerCase()}" />
+                                <figcaption class="rank-name">${rank.divisionName}</figcaption>
+                              </figure>
+                            </label>
+                          </li>`;
+      $(list).append(append);
+    }
+    loadEventRanks = true;
+  }
   let iTab: number = 1;
   $('.next').on('click', function () {
     iTab++;
     $(`#tab-${iTab}`).trigger('click');
-
-    let loadEventRanks: boolean = false;
-
     if (iTab === 3 && !loadEventRanks) {
-      loadRanks();
-      loadEventRanks = true;
+      ranklaod();
     }
   });
   $('.back').on('click', function () {
@@ -392,6 +422,23 @@ $(function () {
     attButtonStep2();
   });
   //#endregion//
+  function attButtonStep3() {
+    const rankInput = $("input[name='rank']")[0] as HTMLInputElement;
+    const subInput = $("input[name='sub']")[0] as HTMLInputElement;
+    const rolesInput = $("input[name='roles']")[0] as HTMLInputElement;
+
+    if (rankInput.validity.valid && subInput.validity.valid && rolesInput.validity.valid) {
+      $('#third').prop('disbled', false);
+    } else {
+      $('#third').prop('disbled', true);
+    }
+  }
+  $("input[name='rank']").on('input', function () {
+    const userInput = $("input[name='rank']:checked")[0] as HTMLInputElement;
+    if (userInput.value === 'RADIANTE') {
+      $("input[name='sub']").prop('disabled', true).prop('required', false);
+    }
+  });
 
   $('#form-cadastro').on('submit', function (event: JQuery.SubmitEvent) {
     event.preventDefault();

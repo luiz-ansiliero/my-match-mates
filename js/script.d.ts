@@ -38,5 +38,21 @@ declare class user {
     constructor(username: string, password: string, riotID: string, rank: rankValorant, sRank: subdivisionRank, roles: rolesValorant[], qAgents: agentsValorant[], pAgents: agentsValorant[], fAgent: agentsValorant, aDays: days[], aTimes: times[], communication: communication[]);
     getUser(): string;
 }
-declare function loadRanks(): Promise<void>;
+interface tiers {
+    tier: number;
+    divisionName: string;
+    largeIcon: string | null;
+}
+interface APIlistRank {
+    status: number;
+    data: {
+        tiers: tiers[];
+    }[];
+}
+declare function loadRanks(): Promise<tiers[] | null>;
+interface agents {
+    displayName: string;
+    displayIcon: string | null;
+}
+declare function loadAgents(): Promise<any>;
 //# sourceMappingURL=script.d.ts.map
