@@ -123,8 +123,14 @@
       }
     });
   }
-  function loadSelectedAgents(ul, selectedAgents) {
+  function loadSelectedAgents(ul, selectedAgents, n) {
     return __async(this, null, function* () {
+      let name = "";
+      if (n === "p") {
+        name = "pAgents";
+      } else {
+        name = "fAgent";
+      }
       const agentsFromAPI = yield loadAgents();
       if (!agentsFromAPI) return;
       $(ul).empty();
@@ -139,8 +145,8 @@
       }
       for (const agent of agents) {
         const append = `<li class="col">
-                      <input type="checkbox" name="pAgents" id="p${agent.displayName.toUpperCase().replace("/", "")}" value="${agent.displayName}" class="d-none" />
-                      <label for="p${agent.displayName.toUpperCase().replace("/", "")}" class="w-100 mb-0">
+                      <input type="checkbox" name="${name}" id="${n}${agent.displayName.toUpperCase().replace("/", "")}" value="${agent.displayName}" class="d-none" />
+                      <label for="${n}${agent.displayName.toUpperCase().replace("/", "")}" class="w-100 mb-0">
                         <figure class="agent-card-item mb-0">
                           <span class="agent-check-badge"></span>
                           <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
@@ -460,9 +466,36 @@
             for (let i = 0; i < userAgentsInput; i++) {
               selectedAgents.push(selectedInputs[i].value);
             }
-            yield loadSelectedAgents($("#cad-pAgents")[0], selectedAgents);
-            yield loadSelectedAgents($("#cad-fAgent")[0], selectedAgents);
+            yield loadSelectedAgents($("#cad-pAgents")[0], selectedAgents, "p");
+            yield loadSelectedAgents($("#cad-fAgent")[0], selectedAgents, "f");
           });
+        });
+        function attButtonStep5() {
+          const userpInput = $("input[name='pAgents']:checked").length;
+          const userfInput = $("input[name='fAgent']:checked").length;
+          if (userpInput <= 2 && userpInput >= 1 && userfInput === 1) {
+            $("#fifty").prop("disabled", false);
+          } else {
+            $("#fifty").prop("disabled", true);
+          }
+        }
+        $(document).on("change", "input[name='pAgents']", function() {
+          const userInput = $("input[name='pAgents']:checked").length;
+          if (userInput >= 2) {
+            $("input[name='pAgents']:not(:checked)").prop("disabled", true);
+          } else {
+            $("input[name='pAgents']:not(:checked)").prop("disabled", false);
+          }
+          attButtonStep5();
+        });
+        $(document).on("change", "input[name='fAgent']", function() {
+          const userInput = $("input[name='fAgent']:checked").length;
+          if (userInput >= 1) {
+            $("input[name='fAgent']:not(:checked)").prop("disabled", true);
+          } else {
+            $("input[name='fAgent']:not(:checked)").prop("disabled", false);
+          }
+          attButtonStep5();
         });
         $("#form-cadastro").on("submit", function(event) {
           event.preventDefault();

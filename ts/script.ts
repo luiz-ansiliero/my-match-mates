@@ -366,11 +366,44 @@ $(function () {
     for (let i: number = 0; i < userAgentsInput; i++) {
       selectedAgents.push((selectedInputs[i] as HTMLInputElement).value as agentsValorant);
     }
-    await loadSelectedAgents($('#cad-pAgents')[0] as HTMLUListElement, selectedAgents);
-    await loadSelectedAgents($('#cad-fAgent')[0] as HTMLUListElement, selectedAgents);
+    await loadSelectedAgents($('#cad-pAgents')[0] as HTMLUListElement, selectedAgents, 'p');
+    await loadSelectedAgents($('#cad-fAgent')[0] as HTMLUListElement, selectedAgents, 'f');
   });
   //#endregion//
+  //#region [rgba(255, 105, 180, 0.2)] Cadastro Passo 5 - Seleção de Agentes preferidos e agente favorito//
+  function attButtonStep5() {
+    const userpInput = $("input[name='pAgents']:checked").length;
+    const userfInput = $("input[name='fAgent']:checked").length;
 
+    if (userpInput <= 2 && userpInput >= 1 && userfInput === 1) {
+      $('#fifty').prop('disabled', false);
+    } else {
+      $('#fifty').prop('disabled', true);
+    }
+  }
+  $(document).on('change', "input[name='pAgents']", function () {
+    const userInput = $("input[name='pAgents']:checked").length;
+    if (userInput >= 2) {
+      $("input[name='pAgents']:not(:checked)").prop('disabled', true);
+    } else {
+      $("input[name='pAgents']:not(:checked)").prop('disabled', false);
+    }
+    attButtonStep5();
+  });
+
+  $(document).on('change', "input[name='fAgent']", function () {
+    const userInput = $("input[name='fAgent']:checked").length;
+    if (userInput >= 1) {
+      $("input[name='fAgent']:not(:checked)").prop('disabled', true);
+    } else {
+      $("input[name='fAgent']:not(:checked)").prop('disabled', false);
+    }
+    attButtonStep5();
+  });
+
+  //#endregion//
+  //#region [rgba(0, 188, 212, 0.15)] Cadastro Passo 6 - Disponibilidade e Comunicação//
+  //#endregion//
   $('#form-cadastro').on('submit', function (event: JQuery.SubmitEvent) {
     event.preventDefault();
 

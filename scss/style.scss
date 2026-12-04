@@ -846,6 +846,89 @@ input[name='rank']:checked + label .rank-card-item {
     transform: translateY(-0.0625rem);
   }
 }
+// Agentes Principais (pAgents) — Destaque Vermelho ($color-primaria)
+#cad-pAgents {
+  input[name='pAgents']:checked + label .agent-card-item {
+    background: radial-gradient(
+      circle at center,
+      rgba($color-primaria, 0.35) 0%,
+      rgba($color-primaria, 0.12) 100%
+    );
+    border-color: $color-primaria;
+    color: $color-primaria;
+    box-shadow:
+      0 0 1rem rgba($color-primaria, 0.55),
+      inset 0 0 0 0.0625rem $color-primaria;
+    transform: translateY(-0.1875rem) scale(1.03);
+
+    .agent-check-badge {
+      background-color: $color-primaria;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+  }
+
+  input[name='pAgents']:disabled + label .agent-card-item {
+    opacity: 0.4;
+    filter: grayscale(85%);
+    border-color: $color-card-border;
+    background-color: $color-fundo;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+
+    &:hover {
+      border-color: $color-card-border;
+      transform: none;
+    }
+
+    .agent-check-badge {
+      opacity: 0.5;
+    }
+  }
+}
+
+// Agente Favorito / Main Único (fAgent) — Destaque Dourado ($color-gold)
+#cad-fAgent {
+  input[name='fAgent']:checked + label .agent-card-item {
+    background: radial-gradient(
+      circle at center,
+      rgba($color-gold, 0.35) 0%,
+      rgba($color-gold, 0.12) 100%
+    );
+    border-color: $color-gold;
+    color: $color-gold;
+    box-shadow:
+      0 0 1rem rgba($color-gold, 0.55),
+      inset 0 0 0 0.0625rem $color-gold;
+    transform: translateY(-0.1875rem) scale(1.03);
+
+    .agent-check-badge {
+      background-color: $color-gold;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+  }
+
+  input[name='fAgent']:disabled + label .agent-card-item {
+    opacity: 0.4;
+    filter: grayscale(85%);
+    border-color: $color-card-border;
+    background-color: $color-fundo;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+
+    &:hover {
+      border-color: $color-card-border;
+      transform: none;
+    }
+
+    .agent-check-badge {
+      opacity: 0.5;
+    }
+  }
+}
 // #endregion
 
 // #region [rgba(0, 188, 212, 0.15)] Cadastro Passo 6 - Disponibilidade e Comunicação

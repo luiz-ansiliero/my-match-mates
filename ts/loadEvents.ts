@@ -99,7 +99,18 @@ export async function rankListload(ul: HTMLUListElement) {
   }
 }
 
-export async function loadSelectedAgents(ul: HTMLUListElement, selectedAgents: agentsValorant[]) {
+export async function loadSelectedAgents(
+  ul: HTMLUListElement,
+  selectedAgents: agentsValorant[],
+  n: 'p' | 'f',
+) {
+  let name: string = '';
+  if (n === 'p') {
+    name = 'pAgents';
+  } else {
+    name = 'fAgent';
+  }
+
   const agentsFromAPI = await loadAgents();
   if (!agentsFromAPI) return;
   $(ul).empty();
@@ -115,8 +126,8 @@ export async function loadSelectedAgents(ul: HTMLUListElement, selectedAgents: a
   }
   for (const agent of agents) {
     const append = `<li class="col">
-                      <input type="checkbox" name="pAgents" id="p${agent.displayName.toUpperCase().replace('/', '')}" value="${agent.displayName}" class="d-none" />
-                      <label for="p${agent.displayName.toUpperCase().replace('/', '')}" class="w-100 mb-0">
+                      <input type="checkbox" name="${name}" id="${n}${agent.displayName.toUpperCase().replace('/', '')}" value="${agent.displayName}" class="d-none" />
+                      <label for="${n}${agent.displayName.toUpperCase().replace('/', '')}" class="w-100 mb-0">
                         <figure class="agent-card-item mb-0">
                           <span class="agent-check-badge"></span>
                           <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
