@@ -75,6 +75,83 @@
       return filtredAgents;
     });
   }
+  function AgentsListLoad(ul) {
+    return __async(this, null, function* () {
+      const list = ul;
+      $(list).empty();
+      const agents = yield loadAgents();
+      if (!agents) return;
+      for (const agent of agents) {
+        const append = `<li class="col">
+                        <input
+                          type="checkbox"
+                          name="aAgents"
+                          id="a${agent.displayName.toUpperCase().replace("/", "")}"
+                          value="${agent.displayName}"
+                          class="d-none"
+                        />
+                        <label for="a${agent.displayName.toUpperCase().replace("/", "")}" class="w-100 mb-0">
+                          <figure class="agent-card-item mb-0">
+                            <span class="agent-check-badge"></span>
+                            <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
+                            <figcaption class="agent-name">${agent.displayName}</figcaption>
+                            <span class="agent-role">${agent.role.displayName}</span>
+                          </figure>
+                        </label>
+                      </li>`;
+        $(list).append(append);
+      }
+    });
+  }
+  function rankListload(ul) {
+    return __async(this, null, function* () {
+      const list = ul;
+      $(list).empty();
+      const ranks = yield loadRanks();
+      if (!ranks) return;
+      for (const rank of ranks) {
+        const append = `<li class="col">
+                            <input type="radio" name="rank" class="d-none" id="${rank.divisionName.toLowerCase()}" value="${rank.divisionName}" required/>
+                            <label for="${rank.divisionName.toLowerCase()}" class="w-100 mb-0">
+                              <figure class="rank-card-item mb-0">
+                                <img src="${rank.largeIcon}" alt="${rank.divisionName.toLowerCase()}" />
+                                <figcaption class="rank-name">${rank.divisionName}</figcaption>
+                              </figure>
+                            </label>
+                          </li>`;
+        $(list).append(append);
+      }
+    });
+  }
+  function loadSelectedAgents(ul, selectedAgents) {
+    return __async(this, null, function* () {
+      const agentsFromAPI = yield loadAgents();
+      if (!agentsFromAPI) return;
+      $(ul).empty();
+      let agents = [];
+      for (let i = 0; i < selectedAgents.length; i++) {
+        const foundAgent = agentsFromAPI == null ? void 0 : agentsFromAPI.find(
+          (agent) => agent.displayName === selectedAgents[i]
+        );
+        if (foundAgent) {
+          agents.push(foundAgent);
+        }
+      }
+      for (const agent of agents) {
+        const append = `<li class="col">
+                      <input type="checkbox" name="pAgents" id="p${agent.displayName.toUpperCase().replace("/", "")}" value="${agent.displayName}" class="d-none" />
+                      <label for="p${agent.displayName.toUpperCase().replace("/", "")}" class="w-100 mb-0">
+                        <figure class="agent-card-item mb-0">
+                          <span class="agent-check-badge"></span>
+                          <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
+                          <figcaption class="agent-name">${agent.displayName}</figcaption>
+                        </figure>
+                      </label>
+                    </li>`;
+        $(ul).append(append);
+      }
+    });
+  }
   var init_loadEvents = __esm({
     "ts/loadEvents.ts"() {
       "use strict";
@@ -164,19 +241,21 @@
           return this.username + "\n" + this.password + "\n" + this.riotID + "\n" + this.rank + " " + this.sRank + "\n" + this.roles + "\n" + this.qAgents.join(", ") + "\n" + this.pAgents.join(", ") + "\n" + this.fAgent + "\n" + this.aDays.join(", ") + "\n" + this.aTimes.join(", ") + "\n" + this.communication.join(", ");
         }
       };
+      var loadEventRanks = false;
+      var loadEventAgents = false;
       $(function() {
-        let loadEventRanks = false;
-        let loadEventAgents = false;
+        if (!loadEventRanks) {
+          rankListload($("#ranklist")[0]);
+          loadEventRanks = true;
+        }
+        if (!loadEventAgents) {
+          AgentsListLoad($("#cad-aAgents")[0]);
+          loadEventAgents = true;
+        }
         let iTab = 1;
         $(".next").on("click", function() {
           iTab++;
           $(`#tab-${iTab}`).trigger("click");
-          if (iTab === 3 && !loadEventRanks) {
-            rankCadlaod();
-          }
-          if (iTab === 4 && !loadEventAgents) {
-            loadCadAgents();
-          }
         });
         $(".back").on("click", function() {
           iTab--;
@@ -334,26 +413,6 @@
             $("#third").prop("disabled", true);
           }
         }
-        function rankCadlaod() {
-          return __async(this, null, function* () {
-            const list = $("#ranklist")[0];
-            const ranks = yield loadRanks();
-            if (!ranks) return;
-            for (const rank of ranks) {
-              const append = `<li class="col">
-                            <input type="radio" name="rank" class="d-none" id="${rank.divisionName.toLowerCase()}" value="${rank.divisionName}" required/>
-                            <label for="${rank.divisionName.toLowerCase()}" class="w-100 mb-0">
-                              <figure class="rank-card-item mb-0">
-                                <img src="${rank.largeIcon}" alt="${rank.divisionName.toLowerCase()}" />
-                                <figcaption class="rank-name">${rank.divisionName}</figcaption>
-                              </figure>
-                            </label>
-                          </li>`;
-              $(list).append(append);
-            }
-            loadEventRanks = true;
-          });
-        }
         $(document).on("change", "input[name='rank']", function() {
           const userInput = $("input[name='rank']:checked")[0];
           if (userInput.value === "RADIANTE") {
@@ -375,33 +434,13 @@
           }
           attButtonStep3();
         });
-        function loadCadAgents() {
-          return __async(this, null, function* () {
-            const list = $("#cad-aAgents")[0];
-            const agents = yield loadAgents();
-            if (!agents) return;
-            for (const agent of agents) {
-              const append = `<li class="col">
-                        <input
-                          type="checkbox"
-                          name="aAgents"
-                          id="${agent.displayName.toUpperCase()}"
-                          value="${agent.displayName.toUpperCase()}"
-                          class="d-none"
-                        />
-                        <label for="${agent.displayName.toUpperCase()}" class="w-100 mb-0">
-                          <figure class="agent-card-item mb-0">
-                            <span class="agent-check-badge"></span>
-                            <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
-                            <figcaption class="agent-name">${agent.displayName}</figcaption>
-                            <span class="agent-role">${agent.role.displayName}</span>
-                          </figure>
-                        </label>
-                      </li>`;
-              $(list).append(append);
-            }
-            loadEventAgents = true;
-          });
+        function attButtonStep4() {
+          let userInput = $("input[name='aAgents']:checked").length;
+          if (userInput >= 2) {
+            $("#fourth").prop("disabled", false);
+          } else {
+            $("#fourth").prop("disabled", true);
+          }
         }
         $(document).on("change", "input[name='aAgents']", function() {
           let userInput = $("input[name='aAgents']:checked").length;
@@ -410,6 +449,20 @@
           } else {
             $("input[name='aAgents']:not(:checked)").prop("disabled", false);
           }
+          attButtonStep4();
+        });
+        const selectedAgents = [];
+        $("#fourth").on("click", function() {
+          return __async(this, null, function* () {
+            let userAgentsInput = $("input[name='aAgents']:checked").length;
+            const selectedInputs = $("input[name='aAgents']:checked");
+            selectedAgents.length = 0;
+            for (let i = 0; i < userAgentsInput; i++) {
+              selectedAgents.push(selectedInputs[i].value);
+            }
+            yield loadSelectedAgents($("#cad-pAgents")[0], selectedAgents);
+            yield loadSelectedAgents($("#cad-fAgent")[0], selectedAgents);
+          });
         });
         $("#form-cadastro").on("submit", function(event) {
           event.preventDefault();

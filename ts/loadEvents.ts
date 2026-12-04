@@ -1,3 +1,5 @@
+import type { agentsValorant } from './types';
+
 interface tiers {
   tier: number;
   divisionName: string;
@@ -26,7 +28,7 @@ export async function loadRanks(): Promise<tiers[] | null> {
   localStorage.setItem('ranks', JSON.stringify(filtredRanks));
   return filtredRanks;
 }
-interface agents {
+export interface agents {
   displayName: string;
   displayIcon: string | null;
   role: {
@@ -49,4 +51,79 @@ export async function loadAgents(): Promise<agents[] | null> {
   }
   localStorage.setItem('agents', JSON.stringify(filtredAgents));
   return filtredAgents;
+}
+
+export async function AgentsListLoad(ul: HTMLUListElement) {
+  const list = ul;
+  $(list).empty();
+  const agents = await loadAgents();
+  if (!agents) return;
+  for (const agent of agents) {
+    const append = `<li class="col">
+                        <input
+                          type="checkbox"
+                          name="aAgents"
+                          id="a${agent.displayName.toUpperCase().replace('/', '')}"
+                          value="${agent.displayName}"
+                          class="d-none"
+                        />
+                        <label for="a${agent.displayName.toUpperCase().replace('/', '')}" class="w-100 mb-0">
+                          <figure class="agent-card-item mb-0">
+                            <span class="agent-check-badge"></span>
+                            <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
+                            <figcaption class="agent-name">${agent.displayName}</figcaption>
+                            <span class="agent-role">${agent.role.displayName}</span>
+                          </figure>
+                        </label>
+                      </li>`;
+    $(list).append(append);
+  }
+}
+
+export async function rankListload(ul: HTMLUListElement) {
+  const list = ul;
+  $(list).empty();
+  const ranks = await loadRanks();
+  if (!ranks) return;
+  for (const rank of ranks) {
+    const append = `<li class="col">
+                            <input type="radio" name="rank" class="d-none" id="${rank.divisionName.toLowerCase()}" value="${rank.divisionName}" required/>
+                            <label for="${rank.divisionName.toLowerCase()}" class="w-100 mb-0">
+                              <figure class="rank-card-item mb-0">
+                                <img src="${rank.largeIcon}" alt="${rank.divisionName.toLowerCase()}" />
+                                <figcaption class="rank-name">${rank.divisionName}</figcaption>
+                              </figure>
+                            </label>
+                          </li>`;
+    $(list).append(append);
+  }
+}
+
+export async function loadSelectedAgents(ul: HTMLUListElement, selectedAgents: agentsValorant[]) {
+  const agentsFromAPI = await loadAgents();
+  if (!agentsFromAPI) return;
+  $(ul).empty();
+
+  let agents: agents[] = [];
+  for (let i: number = 0; i < selectedAgents.length; i++) {
+    const foundAgent = agentsFromAPI?.find(
+      (agent) => agent.displayName === selectedAgents[i],
+    ) as agents;
+    if (foundAgent) {
+      agents.push(foundAgent);
+    }
+  }
+  for (const agent of agents) {
+    const append = `<li class="col">
+                      <input type="checkbox" name="pAgents" id="p${agent.displayName.toUpperCase().replace('/', '')}" value="${agent.displayName}" class="d-none" />
+                      <label for="p${agent.displayName.toUpperCase().replace('/', '')}" class="w-100 mb-0">
+                        <figure class="agent-card-item mb-0">
+                          <span class="agent-check-badge"></span>
+                          <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
+                          <figcaption class="agent-name">${agent.displayName}</figcaption>
+                        </figure>
+                      </label>
+                    </li>`;
+    $(ul).append(append);
+  }
 }

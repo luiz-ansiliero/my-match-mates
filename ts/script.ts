@@ -10,7 +10,14 @@ import type {
 } from './types';
 //#endregion//
 //#region[#000] LoadEvents//
-import { loadAgents, loadRanks } from './loadEvents';
+import {
+  loadAgents,
+  loadRanks,
+  loadSelectedAgents,
+  AgentsListLoad,
+  rankListload,
+} from './loadEvents';
+import type { agents } from './loadEvents';
 //#endregion//
 //#region[#125] Validation//
 import * as validation from './validation';
@@ -115,20 +122,22 @@ class User {
     );
   }
 }
+let loadEventRanks: boolean = false;
+let loadEventAgents: boolean = false;
 $(function () {
-  let loadEventRanks: boolean = false;
-  let loadEventAgents: boolean = false;
+  if (!loadEventRanks) {
+    rankListload($('#ranklist')[0] as HTMLUListElement);
+    loadEventRanks = true;
+  }
+  if (!loadEventAgents) {
+    AgentsListLoad($('#cad-aAgents')[0] as HTMLUListElement);
+    loadEventAgents = true;
+  }
 
   let iTab: number = 1;
   $('.next').on('click', function () {
     iTab++;
     $(`#tab-${iTab}`).trigger('click');
-    if (iTab === 3 && !loadEventRanks) {
-      rankCadlaod();
-    }
-    if (iTab === 4 && !loadEventAgents) {
-      loadCadAgents();
-    }
   });
   $('.back').on('click', function () {
     iTab--;
@@ -309,24 +318,6 @@ $(function () {
       $('#third').prop('disabled', true);
     }
   }
-  async function rankCadlaod() {
-    const list: HTMLUListElement = $('#ranklist')[0] as HTMLUListElement;
-    const ranks = await loadRanks();
-    if (!ranks) return;
-    for (const rank of ranks) {
-      const append = `<li class="col">
-                            <input type="radio" name="rank" class="d-none" id="${rank.divisionName.toLowerCase()}" value="${rank.divisionName}" required/>
-                            <label for="${rank.divisionName.toLowerCase()}" class="w-100 mb-0">
-                              <figure class="rank-card-item mb-0">
-                                <img src="${rank.largeIcon}" alt="${rank.divisionName.toLowerCase()}" />
-                                <figcaption class="rank-name">${rank.divisionName}</figcaption>
-                              </figure>
-                            </label>
-                          </li>`;
-      $(list).append(append);
-    }
-    loadEventRanks = true;
-  }
   $(document).on('change', "input[name='rank']", function () {
     const userInput = $("input[name='rank']:checked")[0] as HTMLInputElement;
     if (userInput.value === 'RADIANTE') {
@@ -348,32 +339,15 @@ $(function () {
     }
     attButtonStep3();
   });
-
-  async function loadCadAgents() {
-    const list: HTMLUListElement = $('#cad-aAgents')[0] as HTMLUListElement;
-    const agents = await loadAgents();
-    if (!agents) return;
-    for (const agent of agents) {
-      const append = `<li class="col">
-                        <input
-                          type="checkbox"
-                          name="aAgents"
-                          id="${agent.displayName.toUpperCase()}"
-                          value="${agent.displayName.toUpperCase()}"
-                          class="d-none"
-                        />
-                        <label for="${agent.displayName.toUpperCase()}" class="w-100 mb-0">
-                          <figure class="agent-card-item mb-0">
-                            <span class="agent-check-badge"></span>
-                            <img class="agent-avatar" src="${agent.displayIcon}" alt="${agent.displayName}" />
-                            <figcaption class="agent-name">${agent.displayName}</figcaption>
-                            <span class="agent-role">${agent.role.displayName}</span>
-                          </figure>
-                        </label>
-                      </li>`;
-      $(list).append(append);
+  //#endregion//
+  //#region[rgba(52, 73, 94, 0.15)] Cadastro Passo 4 e 5 - Seleção de Agentes//
+  function attButtonStep4() {
+    let userInput = $("input[name='aAgents']:checked").length;
+    if (userInput >= 2) {
+      $('#fourth').prop('disabled', false);
+    } else {
+      $('#fourth').prop('disabled', true);
     }
-    loadEventAgents = true;
   }
   $(document).on('change', "input[name='aAgents']", function () {
     let userInput = $("input[name='aAgents']:checked").length;
@@ -382,8 +356,21 @@ $(function () {
     } else {
       $("input[name='aAgents']:not(:checked)").prop('disabled', false);
     }
+    attButtonStep4();
+  });
+  const selectedAgents: agentsValorant[] = [];
+  $('#fourth').on('click', async function () {
+    let userAgentsInput = $("input[name='aAgents']:checked").length;
+    const selectedInputs = $("input[name='aAgents']:checked");
+    selectedAgents.length = 0;
+    for (let i: number = 0; i < userAgentsInput; i++) {
+      selectedAgents.push((selectedInputs[i] as HTMLInputElement).value as agentsValorant);
+    }
+    await loadSelectedAgents($('#cad-pAgents')[0] as HTMLUListElement, selectedAgents);
+    await loadSelectedAgents($('#cad-fAgent')[0] as HTMLUListElement, selectedAgents);
   });
   //#endregion//
+
   $('#form-cadastro').on('submit', function (event: JQuery.SubmitEvent) {
     event.preventDefault();
 

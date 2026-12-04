@@ -524,7 +524,8 @@
                 <button
                   type="button"
                   class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
-                  id="Fourth"
+                  id="fourth"
+                  disabled
                 >
                   Próximo
                 </button>
@@ -537,7 +538,7 @@
               </footer>
             </div>
           </article>
-
+          <!-- #endregion -->
           <article class="tab-pane fade" id="step-5" role="tabpanel" aria-labelledby="tab-5">
             <div class="d-flex flex-column gap-3">
               <p
@@ -573,18 +574,7 @@
                   Selecione dois agentes que você tem preferência em jogar.
                 </p>
 
-                <ul class="row row-cols-4 g-2 list-unstyled mb-0">
-                  <li class="col">
-                    <input type="checkbox" name="pAgents" id="pOmen" value="Omen" class="d-none" />
-                    <label for="pOmen" class="w-100 mb-0">
-                      <figure class="agent-card-item mb-0">
-                        <span class="agent-check-badge"></span>
-                        <img class="agent-avatar" src="img/agents/omen.webp" alt="Omen" />
-                        <figcaption class="agent-name">Omen</figcaption>
-                      </figure>
-                    </label>
-                  </li>
-                </ul>
+                <ul id="cad-pAgents" class="row row-cols-4 g-2 list-unstyled mb-0"></ul>
               </section>
 
               <section
@@ -603,18 +593,7 @@
                   Selecione seu agente favorito, ele será usado como sua foto de perfil.
                 </p>
 
-                <ul class="row row-cols-4 g-2 list-unstyled mb-0">
-                  <li class="col">
-                    <input type="radio" name="fAgent" id="fReyna" value="Reyna" class="d-none" />
-                    <label for="fReyna" class="w-100 mb-0">
-                      <figure class="agent-card-item favorite mb-0">
-                        <span class="agent-check-badge"></span>
-                        <img class="agent-avatar" src="img/agents/reyna.webp" alt="Reyna" />
-                        <figcaption class="agent-name">Reyna</figcaption>
-                      </figure>
-                    </label>
-                  </li>
-                </ul>
+                <ul id="cad-fAgent" class="row row-cols-4 g-2 list-unstyled mb-0"></ul>
               </section>
 
               <footer class="d-flex flex-column align-items-center mt-2">
