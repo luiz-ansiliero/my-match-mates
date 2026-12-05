@@ -1,14 +1,14 @@
 export type rankValorant =
   | ''
-  | 'Ferro'
-  | 'Bronze'
-  | 'Prata'
-  | 'Ouro'
-  | 'Platina'
-  | 'Diamante'
-  | 'Ascendente'
-  | 'Imortal'
-  | 'Radiante';
+  | 'FERRO'
+  | 'BRONZE'
+  | 'PRATA'
+  | 'OURO'
+  | 'PLATINA'
+  | 'DIAMANTE'
+  | 'ASCENDENTE'
+  | 'IMORTAL'
+  | 'RADIANTE';
 export type subdivisionRank = '' | 'I' | 'II' | 'III';
 export type rolesValorant = '' | 'Iniciador' | 'Duelista' | 'Sentinela' | 'Controlador';
 export type agentsValorant =

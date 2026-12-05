@@ -5,7 +5,7 @@
       "username": "testdoll",
       "password": "teste",
       "riotID": "doll#id",
-      "rank": "Ferro",
+      "rank": "FERRO",
       "sRank": "I",
       "roles": [
         "Duelista"
@@ -70,8 +70,442 @@
       "id": "XwXL0ZiCwBc"
     },
     {
+      "username": "Kaio",
+      "password": "1!aA",
+      "riotID": "Kaio#fer1",
+      "rank": "FERRO",
+      "sRank": "I",
+      "roles": [
+        "Duelista"
+      ],
+      "qAgents": [
+        "Jett",
+        "Reyna",
+        "Raze",
+        "Phoenix",
+        "Iso",
+        "Neon",
+        "Yoru",
+        "Waylay"
+      ],
+      "pAgents": [
+        "Jett",
+        "Reyna"
+      ],
+      "fAgent": "Jett",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Tar",
+        "Noi"
+      ],
+      "communication": [
+        "Chat"
+      ],
+      "id": "uFeR01aBcD1"
+    },
+    {
+      "username": "Bia",
+      "password": "1!aA",
+      "riotID": "Bia#fer2",
+      "rank": "FERRO",
+      "sRank": "II",
+      "roles": [
+        "Sentinela",
+        "Controlador"
+      ],
+      "qAgents": [
+        "Sage",
+        "Killjoy",
+        "Cypher",
+        "Omen",
+        "Brimstone",
+        "Clove",
+        "Viper",
+        "Deadlock"
+      ],
+      "pAgents": [
+        "Sage",
+        "Clove"
+      ],
+      "fAgent": "Sage",
+      "aDays": [
+        "Seg",
+        "Qua",
+        "Sex"
+      ],
+      "aTimes": [
+        "Noi"
+      ],
+      "communication": [
+        "Voip",
+        "Chat"
+      ],
+      "id": "uFeR02eFgH2"
+    },
+    {
+      "username": "Thiago",
+      "password": "1!aA",
+      "riotID": "Thiago#fer3",
+      "rank": "FERRO",
+      "sRank": "III",
+      "roles": [
+        "Iniciador",
+        "Duelista"
+      ],
+      "qAgents": [
+        "Sova",
+        "Gekko",
+        "Fade",
+        "Skye",
+        "Phoenix",
+        "Raze",
+        "Breach",
+        "Tejo"
+      ],
+      "pAgents": [
+        "Gekko",
+        "Phoenix"
+      ],
+      "fAgent": "Gekko",
+      "aDays": [
+        "Ter",
+        "Qui",
+        "Sab"
+      ],
+      "aTimes": [
+        "Man",
+        "Tar"
+      ],
+      "communication": [
+        "Discord",
+        "Voip"
+      ],
+      "id": "uFeR03iJkL3"
+    },
+    {
+      "username": "Mariana",
+      "password": "1!aA",
+      "riotID": "Mari#brz1",
+      "rank": "BRONZE",
+      "sRank": "I",
+      "roles": [
+        "Controlador"
+      ],
+      "qAgents": [
+        "Clove",
+        "Omen",
+        "Brimstone",
+        "Viper",
+        "Astra",
+        "Harbor",
+        "Sage",
+        "Skye"
+      ],
+      "pAgents": [
+        "Clove",
+        "Omen"
+      ],
+      "fAgent": "Clove",
+      "aDays": [
+        "Seg",
+        "Ter",
+        "Qua",
+        "Qui",
+        "Sex"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Discord"
+      ],
+      "id": "uBrZ01mNoP4"
+    },
+    {
+      "username": "Pedro",
+      "password": "1!aA",
+      "riotID": "Pedro#brz2",
+      "rank": "BRONZE",
+      "sRank": "II",
+      "roles": [
+        "Duelista",
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Reyna",
+        "Raze",
+        "Jett",
+        "Sova",
+        "Breach",
+        "KAY/O",
+        "Iso",
+        "Gekko"
+      ],
+      "pAgents": [
+        "Reyna",
+        "Raze"
+      ],
+      "fAgent": "Reyna",
+      "aDays": [
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "id": "uBrZ02qRsT5"
+    },
+    {
+      "username": "Camila",
+      "password": "1!aA",
+      "riotID": "Cami#brz3",
+      "rank": "BRONZE",
+      "sRank": "III",
+      "roles": [
+        "Sentinela",
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Killjoy",
+        "Cypher",
+        "Sage",
+        "Chamber",
+        "Fade",
+        "Skye",
+        "Sova",
+        "Vyse"
+      ],
+      "pAgents": [
+        "Killjoy",
+        "Fade"
+      ],
+      "fAgent": "Killjoy",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Man",
+        "Tar",
+        "Noi"
+      ],
+      "communication": [
+        "Voip",
+        "Chat"
+      ],
+      "id": "uBrZ03uVwX6"
+    },
+    {
+      "username": "Rafael",
+      "password": "1!aA",
+      "riotID": "Rafa#prt1",
+      "rank": "PRATA",
+      "sRank": "I",
+      "roles": [
+        "Controlador",
+        "Duelista"
+      ],
+      "qAgents": [
+        "Omen",
+        "Clove",
+        "Brimstone",
+        "Jett",
+        "Phoenix",
+        "Iso",
+        "Yoru",
+        "Harbor"
+      ],
+      "pAgents": [
+        "Omen",
+        "Jett"
+      ],
+      "fAgent": "Omen",
+      "aDays": [
+        "Seg",
+        "Qua",
+        "Sex"
+      ],
+      "aTimes": [
+        "Tar",
+        "Noi"
+      ],
+      "communication": [
+        "Voip"
+      ],
+      "id": "uPrT01yZaB7"
+    },
+    {
+      "username": "Larissa",
+      "password": "1!aA",
+      "riotID": "Lari#prt2",
+      "rank": "PRATA",
+      "sRank": "II",
+      "roles": [
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Skye",
+        "Fade",
+        "Sova",
+        "Gekko",
+        "Breach",
+        "KAY/O",
+        "Tejo",
+        "Sage"
+      ],
+      "pAgents": [
+        "Skye",
+        "Gekko"
+      ],
+      "fAgent": "Skye",
+      "aDays": [
+        "Ter",
+        "Qui",
+        "Dom"
+      ],
+      "aTimes": [
+        "Noi"
+      ],
+      "communication": [
+        "Discord",
+        "Chat"
+      ],
+      "id": "uPrT02cDeF8"
+    },
+    {
+      "username": "Bruno",
+      "password": "1!aA",
+      "riotID": "Bruno#prt3",
+      "rank": "PRATA",
+      "sRank": "III",
+      "roles": [
+        "Sentinela",
+        "Duelista"
+      ],
+      "qAgents": [
+        "Chamber",
+        "Cypher",
+        "Killjoy",
+        "Jett",
+        "Reyna",
+        "Raze",
+        "Deadlock",
+        "Waylay"
+      ],
+      "pAgents": [
+        "Cypher",
+        "Raze"
+      ],
+      "fAgent": "Cypher",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord",
+        "Chat"
+      ],
+      "id": "uPrT03gHiJ9"
+    },
+    {
+      "username": "Fernanda",
+      "password": "1!aA",
+      "riotID": "Nanda#our1",
+      "rank": "OURO",
+      "sRank": "I",
+      "roles": [
+        "Controlador",
+        "Sentinela"
+      ],
+      "qAgents": [
+        "Viper",
+        "Omen",
+        "Clove",
+        "Killjoy",
+        "Cypher",
+        "Sage",
+        "Astra",
+        "Vyse"
+      ],
+      "pAgents": [
+        "Viper",
+        "Killjoy"
+      ],
+      "fAgent": "Viper",
+      "aDays": [
+        "Seg",
+        "Ter",
+        "Qua",
+        "Qui"
+      ],
+      "aTimes": [
+        "Noi"
+      ],
+      "communication": [
+        "Discord",
+        "Voip"
+      ],
+      "id": "uOuR01kLmN0"
+    },
+    {
+      "username": "Gabriel",
+      "password": "1!aA",
+      "riotID": "Gabs#our2",
+      "rank": "OURO",
+      "sRank": "II",
+      "roles": [
+        "Iniciador",
+        "Controlador"
+      ],
+      "qAgents": [
+        "Sova",
+        "Breach",
+        "Tejo",
+        "Omen",
+        "Brimstone",
+        "Fade",
+        "KAY/O",
+        "Clove"
+      ],
+      "pAgents": [
+        "Sova",
+        "Omen"
+      ],
+      "fAgent": "Sova",
+      "aDays": [
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Tar",
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "id": "uOuR02oPqR1"
+    },
+    {
       "username": "Luiz",
-      "password": "Mm4$",
+      "password": "1!aA",
       "riotID": "Some#4paws",
       "rank": "OURO",
       "sRank": "III",
@@ -107,6 +541,580 @@
         "Discord"
       ],
       "id": "gACWQuDr5os"
+    },
+    {
+      "username": "Juliana",
+      "password": "1!aA",
+      "riotID": "Juli#plt1",
+      "rank": "PLATINA",
+      "sRank": "I",
+      "roles": [
+        "Duelista"
+      ],
+      "qAgents": [
+        "Raze",
+        "Jett",
+        "Neon",
+        "Waylay",
+        "Iso",
+        "Reyna",
+        "Phoenix",
+        "Yoru"
+      ],
+      "pAgents": [
+        "Raze",
+        "Neon"
+      ],
+      "fAgent": "Raze",
+      "aDays": [
+        "Seg",
+        "Qua",
+        "Sex",
+        "Sab"
+      ],
+      "aTimes": [
+        "Noi"
+      ],
+      "communication": [
+        "Voip",
+        "Chat"
+      ],
+      "id": "uPlT01sTuV2"
+    },
+    {
+      "username": "Matheus",
+      "password": "1!aA",
+      "riotID": "Math#plt2",
+      "rank": "PLATINA",
+      "sRank": "II",
+      "roles": [
+        "Sentinela",
+        "Controlador"
+      ],
+      "qAgents": [
+        "Cypher",
+        "Killjoy",
+        "Vyse",
+        "Omen",
+        "Astra",
+        "Viper",
+        "Chamber",
+        "Clove"
+      ],
+      "pAgents": [
+        "Cypher",
+        "Omen"
+      ],
+      "fAgent": "Cypher",
+      "aDays": [
+        "Ter",
+        "Qui",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Tar",
+        "Noi"
+      ],
+      "communication": [
+        "Discord",
+        "Voip"
+      ],
+      "id": "uPlT02wXyZ3"
+    },
+    {
+      "username": "Beatriz",
+      "password": "1!aA",
+      "riotID": "Bia#plt3",
+      "rank": "PLATINA",
+      "sRank": "III",
+      "roles": [
+        "Iniciador",
+        "Duelista"
+      ],
+      "qAgents": [
+        "Fade",
+        "Skye",
+        "Gekko",
+        "Tejo",
+        "Jett",
+        "Raze",
+        "Sova",
+        "Breach"
+      ],
+      "pAgents": [
+        "Fade",
+        "Jett"
+      ],
+      "fAgent": "Fade",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Man",
+        "Tar"
+      ],
+      "communication": [
+        "Discord"
+      ],
+      "id": "uPlT03aBcD4"
+    },
+    {
+      "username": "Lucas",
+      "password": "1!aA",
+      "riotID": "Luk#dia1",
+      "rank": "DIAMANTE",
+      "sRank": "I",
+      "roles": [
+        "Controlador"
+      ],
+      "qAgents": [
+        "Omen",
+        "Astra",
+        "Viper",
+        "Brimstone",
+        "Clove",
+        "Harbor",
+        "Cypher",
+        "Sova"
+      ],
+      "pAgents": [
+        "Astra",
+        "Omen"
+      ],
+      "fAgent": "Astra",
+      "aDays": [
+        "Seg",
+        "Ter",
+        "Qua",
+        "Qui",
+        "Sex"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "id": "uDiA01eFgH5"
+    },
+    {
+      "username": "Amanda",
+      "password": "1!aA",
+      "riotID": "Mandy#dia2",
+      "rank": "DIAMANTE",
+      "sRank": "II",
+      "roles": [
+        "Sentinela"
+      ],
+      "qAgents": [
+        "Killjoy",
+        "Cypher",
+        "Chamber",
+        "Deadlock",
+        "Vyse",
+        "Sage",
+        "Viper",
+        "Skye"
+      ],
+      "pAgents": [
+        "Killjoy",
+        "Vyse"
+      ],
+      "fAgent": "Killjoy",
+      "aDays": [
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Noi"
+      ],
+      "communication": [
+        "Voip"
+      ],
+      "id": "uDiA02iJkL6"
+    },
+    {
+      "username": "Vinicius",
+      "password": "1!aA",
+      "riotID": "Vini#dia3",
+      "rank": "DIAMANTE",
+      "sRank": "III",
+      "roles": [
+        "Duelista",
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Yoru",
+        "Jett",
+        "Waylay",
+        "Iso",
+        "KAY/O",
+        "Breach",
+        "Sova",
+        "Tejo"
+      ],
+      "pAgents": [
+        "Yoru",
+        "KAY/O"
+      ],
+      "fAgent": "Yoru",
+      "aDays": [
+        "Qua",
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Discord",
+        "Voip",
+        "Chat"
+      ],
+      "id": "uDiA03mNoP7"
+    },
+    {
+      "username": "Carolina",
+      "password": "1!aA",
+      "riotID": "Carol#asc1",
+      "rank": "ASCENDENTE",
+      "sRank": "I",
+      "roles": [
+        "Iniciador",
+        "Controlador"
+      ],
+      "qAgents": [
+        "Breach",
+        "Tejo",
+        "Sova",
+        "Fade",
+        "Omen",
+        "Viper",
+        "Astra",
+        "KAY/O"
+      ],
+      "pAgents": [
+        "Breach",
+        "Viper"
+      ],
+      "fAgent": "Breach",
+      "aDays": [
+        "Seg",
+        "Qua",
+        "Sex"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "id": "uAsC01qRsT8"
+    },
+    {
+      "username": "Diego",
+      "password": "1!aA",
+      "riotID": "Diego#asc2",
+      "rank": "ASCENDENTE",
+      "sRank": "II",
+      "roles": [
+        "Duelista",
+        "Sentinela"
+      ],
+      "qAgents": [
+        "Neon",
+        "Jett",
+        "Raze",
+        "Chamber",
+        "Cypher",
+        "Iso",
+        "Waylay",
+        "Omen"
+      ],
+      "pAgents": [
+        "Neon",
+        "Chamber"
+      ],
+      "fAgent": "Neon",
+      "aDays": [
+        "Ter",
+        "Qui",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Tar",
+        "Noi"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "id": "uAsC02uVwX9"
+    },
+    {
+      "username": "Sofia",
+      "password": "1!aA",
+      "riotID": "Sofi#asc3",
+      "rank": "ASCENDENTE",
+      "sRank": "III",
+      "roles": [
+        "Controlador",
+        "Sentinela"
+      ],
+      "qAgents": [
+        "Omen",
+        "Clove",
+        "Viper",
+        "Cypher",
+        "Killjoy",
+        "Vyse",
+        "Sova",
+        "Jett"
+      ],
+      "pAgents": [
+        "Omen",
+        "Cypher"
+      ],
+      "fAgent": "Omen",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Discord",
+        "Voip"
+      ],
+      "id": "uAsC03yZaB0"
+    },
+    {
+      "username": "Rodrigo",
+      "password": "1!aA",
+      "riotID": "Rod#imo1",
+      "rank": "IMORTAL",
+      "sRank": "I",
+      "roles": [
+        "Iniciador",
+        "Duelista"
+      ],
+      "qAgents": [
+        "KAY/O",
+        "Sova",
+        "Tejo",
+        "Breach",
+        "Jett",
+        "Raze",
+        "Yoru",
+        "Omen"
+      ],
+      "pAgents": [
+        "KAY/O",
+        "Jett"
+      ],
+      "fAgent": "KAY/O",
+      "aDays": [
+        "Seg",
+        "Ter",
+        "Qui",
+        "Sex"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "id": "uImO01cDeF1"
+    },
+    {
+      "username": "Isabela",
+      "password": "1!aA",
+      "riotID": "Isa#imo2",
+      "rank": "IMORTAL",
+      "sRank": "II",
+      "roles": [
+        "Sentinela",
+        "Controlador"
+      ],
+      "qAgents": [
+        "Vyse",
+        "Cypher",
+        "Killjoy",
+        "Viper",
+        "Astra",
+        "Omen",
+        "Chamber",
+        "Fade"
+      ],
+      "pAgents": [
+        "Vyse",
+        "Viper"
+      ],
+      "fAgent": "Vyse",
+      "aDays": [
+        "Qua",
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Tar",
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "id": "uImO02gHiJ2"
+    },
+    {
+      "username": "Henrique",
+      "password": "1!aA",
+      "riotID": "Rique#imo3",
+      "rank": "IMORTAL",
+      "sRank": "III",
+      "roles": [
+        "Duelista",
+        "Controlador"
+      ],
+      "qAgents": [
+        "Waylay",
+        "Jett",
+        "Raze",
+        "Neon",
+        "Clove",
+        "Omen",
+        "Sova",
+        "Cypher"
+      ],
+      "pAgents": [
+        "Waylay",
+        "Clove"
+      ],
+      "fAgent": "Waylay",
+      "aDays": [
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord",
+        "Chat"
+      ],
+      "id": "uImO03kLmN3"
+    },
+    {
+      "username": "AspasFake",
+      "password": "1!aA",
+      "riotID": "Aspas#rad1",
+      "rank": "RADIANTE",
+      "sRank": "",
+      "roles": [
+        "Duelista",
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Jett",
+        "Raze",
+        "Neon",
+        "Waylay",
+        "Yoru",
+        "Sova",
+        "Tejo",
+        "Omen"
+      ],
+      "pAgents": [
+        "Jett",
+        "Raze"
+      ],
+      "fAgent": "Jett",
+      "aDays": [
+        "Seg",
+        "Ter",
+        "Qua",
+        "Qui",
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Tar",
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "id": "uRaD01oPqR4"
+    },
+    {
+      "username": "AscTest",
+      "password": "aA1!",
+      "riotID": "asc#assc",
+      "rank": "RADIANTE",
+      "sRank": "",
+      "roles": [
+        "Duelista",
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Gekko",
+        "Fade",
+        "Breach",
+        "Deadlock",
+        "Tejo",
+        "Raze",
+        "Chamber",
+        "KAY/O"
+      ],
+      "pAgents": [
+        "Deadlock",
+        "KAY/O"
+      ],
+      "fAgent": "Raze",
+      "aDays": [
+        "Seg",
+        "Ter",
+        "Qua",
+        "Qui",
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Man",
+        "Tar",
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord",
+        "Chat"
+      ],
+      "id": "BxHgAEBjBt4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

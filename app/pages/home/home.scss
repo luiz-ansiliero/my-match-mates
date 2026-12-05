@@ -79,6 +79,12 @@
     justify-content: center;
   }
 
+  &:has(input:checked) {
+    border-color: #ff4655; /* mesma cor de destaque das roles */
+  }
+  & input:checked ~ .check-circle {
+    background-color: #ff4655;
+  }
   &.active {
     background-color: $color-btn-entrar;
     border-color: $color-btn-entrar;
