@@ -127,6 +127,14 @@ class User {
 let loadEventRanks: boolean = false;
 let loadEventAgents: boolean = false;
 $(function () {
+  //#region[#000] mecanismo de reset//
+  const formCadastro = $('#form-cadastro')[0] as HTMLFormElement;
+  if (formCadastro) {
+    formCadastro.reset();
+  }
+  $('#first, #second, #third, #fourth, #fifth, #cad-submit').prop('disabled', true);
+  //#endregion//
+
   if (!loadEventRanks) {
     rankListload($('#ranklist')[0] as HTMLUListElement);
     loadEventRanks = true;
@@ -405,6 +413,54 @@ $(function () {
 
   //#endregion//
   //#region [rgba(0, 188, 212, 0.15)] Cadastro Passo 6 - Disponibilidade e Comunicação//
+  function attButtonStep6(D: boolean, T: boolean, C: boolean) {
+    if (D && T && C) {
+      $('#cad-submit').prop('disabled', false);
+    } else {
+      $('#cad-submit').prop('disabled', true);
+    }
+  }
+  ($("input[name='days']")[0] as HTMLInputElement).setCustomValidity('Marque ao menos um dia');
+  ($("input[name='times']")[0] as HTMLInputElement).setCustomValidity('Marque ao menos um horário');
+  ($("input[name='communication']")[0] as HTMLInputElement).setCustomValidity(
+    'Marque ao menos um horário',
+  );
+  $(document).on(
+    'change',
+    "input[name='days'], input[name='times'], input[name='communication']",
+    function () {
+      const isDaysChecked = $("input[name='days']:checked").length >= 1;
+      const isTimesChecked = $("input[name='times']:checked").length >= 1;
+      const isCommunicationChecked = $("input[name='communication']:checked").length >= 1;
+
+      if (isDaysChecked) {
+        ($("input[name='days']")[0] as HTMLInputElement).setCustomValidity('');
+      } else {
+        ($("input[name='days']")[0] as HTMLInputElement).setCustomValidity(
+          'Marque ao menos um dia',
+        );
+      }
+      if (isTimesChecked) {
+        ($("input[name='times']")[0] as HTMLInputElement).setCustomValidity('');
+      } else {
+        ($("input[name='times']")[0] as HTMLInputElement).setCustomValidity(
+          'Marque ao menos um horário',
+        );
+      }
+      if (isCommunicationChecked) {
+        ($("input[name='communication']")[0] as HTMLInputElement).setCustomValidity('');
+      } else {
+        ($("input[name='communication']")[0] as HTMLInputElement).setCustomValidity(
+          'Marque ao menos um meio de comunicação',
+        );
+      }
+      const daysVal = ($("input[name='days']")[0] as HTMLInputElement).validity.valid;
+      const timesVal = ($("input[name='times']")[0] as HTMLInputElement).validity.valid;
+      const communicationVal = ($("input[name='communication']")[0] as HTMLInputElement).validity
+        .valid;
+      attButtonStep6(daysVal, timesVal, communicationVal);
+    },
+  );
   //#endregion//
   $('#form-cadastro').on('submit', function (event: JQuery.SubmitEvent) {
     event.preventDefault();
