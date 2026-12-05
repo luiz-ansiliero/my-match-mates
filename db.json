@@ -68,6 +68,45 @@
         "Discord"
       ],
       "id": "XwXL0ZiCwBc"
+    },
+    {
+      "username": "Luiz",
+      "password": "Mm4$",
+      "riotID": "Some#4paws",
+      "rank": "OURO",
+      "sRank": "III",
+      "roles": [
+        "Duelista",
+        "Sentinela"
+      ],
+      "qAgents": [
+        "Tejo",
+        "Chamber",
+        "Cypher",
+        "Sova",
+        "Brimstone",
+        "Iso",
+        "Clove",
+        "Jett"
+      ],
+      "pAgents": [
+        "Chamber",
+        "Jett"
+      ],
+      "fAgent": "Chamber",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "id": "gACWQuDr5os"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

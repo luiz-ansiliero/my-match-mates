@@ -10,117 +10,15 @@ import type {
   times,
   communication,
 } from '../../model/types';
+import { User } from '../../model/types';
 //#endregion//
 //#region[#000] LoadEvents//
-import {
-  loadAgents,
-  loadRanks,
-  loadSelectedAgents,
-  AgentsListLoad,
-  rankListload,
-} from '../../service/loadEvents';
-import type { agents } from '../../service/loadEvents';
+import { loadSelectedAgents, AgentsListLoad, rankListload } from '../../service/loadEvents';
 //#endregion//
 //#region[#125] Validation//
 import * as validation from '../../util/validation';
 //#endregion//
-interface user {
-  username: string;
-  password: string;
-  riotID: string;
-  rank: rankValorant;
-  sRank: subdivisionRank;
-  roles: rolesValorant[];
-  qAgents: agentsValorant[];
-  pAgents: agentsValorant[];
-  fAgent: agentsValorant;
-  aDays: days[];
-  aTimes: times[];
-  communication: communication[];
-}
 
-class User {
-  private username: string = '';
-  private password: string = '';
-  private riotID: string = '';
-  private rank: rankValorant = '';
-  private sRank: subdivisionRank = '';
-  private roles: rolesValorant[] = [];
-  private qAgents: agentsValorant[] = [];
-  private pAgents: agentsValorant[] = [];
-  private fAgent: agentsValorant = '';
-  private aDays: days[] = [];
-  private aTimes: times[] = [];
-  private communication: communication[] = [];
-
-  public constructor(
-    username: string,
-    password: string,
-    riotID: string,
-    rank: rankValorant,
-    sRank: subdivisionRank,
-    roles: rolesValorant[],
-    qAgents: agentsValorant[],
-    pAgents: agentsValorant[],
-    fAgent: agentsValorant,
-    aDays: days[],
-    aTimes: times[],
-    communication: communication[],
-  ) {
-    this.username = username;
-    this.password = password;
-    this.riotID = riotID;
-    this.rank = rank;
-    this.sRank = sRank;
-    for (let i: number = 0; i < roles.length; i++) {
-      this.roles.push(roles[i] as rolesValorant);
-    }
-    for (let i: number = 0; i < qAgents.length; i++) {
-      this.qAgents.push(qAgents[i] as agentsValorant);
-    }
-    for (let i: number = 0; i < pAgents.length; i++) {
-      this.pAgents.push(pAgents[i] as agentsValorant);
-    }
-    this.fAgent = fAgent;
-    for (let i: number = 0; i < aDays.length; i++) {
-      this.aDays.push(aDays[i] as days);
-    }
-    for (let i: number = 0; i < aTimes.length; i++) {
-      this.aTimes.push(aTimes[i] as times);
-    }
-    for (let i: number = 0; i < communication.length; i++) {
-      this.communication.push(communication[i] as communication);
-    }
-  }
-
-  public getUser(): string {
-    return (
-      this.username +
-      '\n' +
-      this.password +
-      '\n' +
-      this.riotID +
-      '\n' +
-      this.rank +
-      ' ' +
-      this.sRank +
-      '\n' +
-      this.roles +
-      '\n' +
-      this.qAgents.join(', ') +
-      '\n' +
-      this.pAgents.join(', ') +
-      '\n' +
-      this.fAgent +
-      '\n' +
-      this.aDays.join(', ') +
-      '\n' +
-      this.aTimes.join(', ') +
-      '\n' +
-      this.communication.join(', ')
-    );
-  }
-}
 let loadEventRanks: boolean = false;
 let loadEventAgents: boolean = false;
 $(function () {

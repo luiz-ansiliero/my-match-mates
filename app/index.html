@@ -43,7 +43,7 @@
           class="login-form-container d-flex flex-column align-items-center w-100"
           action="#"
           method="POST"
-          onsubmit="event.preventDefault()"
+          id="login-form"
         >
           <fieldset class="w-100 border-0 p-0 m-0">
             <label for="usuario" class="visually-hidden">Usuário</label>
@@ -70,10 +70,9 @@
           </fieldset>
 
           <nav class="d-flex flex-column align-items-center justify-content-center gap-1 w-100">
-            <a class="btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow" role="button">
-              Entrar
-            </a>
-
+            <input type="submit" id="login-submit" role="button" value="Entrar" class="btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow" role="button">
+              
+            </input>
             <p
               class="divider-or d-flex align-items-center justify-content-center gap-2 w-100"
               aria-hidden="true"
