@@ -1,45 +1,16 @@
 {
   "name": "my-match-mates",
-  "version": "1.0.0",
-  "description": "**Autor:** Luiz Eduardo Ferreira Ansiliero   **Curso:** Tecnologia em Sistemas para Internet — UTFPR   **Disciplina:** Desenvolvimento de Páginas Web com Framework e CSS",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/luiz-ansiliero/my-match-mates.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/luiz-ansiliero/my-match-mates/issues"
-  },
-  "homepage": "https://github.com/luiz-ansiliero/my-match-mates#readme",
-  "dependencies": {
-    "bootstrap": "^5.3.8",
-    "jquery": "^4.1.0",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "uuid": "^14.0.2"
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
   },
   "devDependencies": {
-    "@types/jquery": "^4.0.1",
-    "concurrently": "^10.1.0",
-    "esbuild": "^0.28.2",
-    "gh-pages": "^6.3.0",
-    "json-server": "^1.0.0-beta.15",
-    "sass": "^1.107.1"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build:css": "sass scss/style.scss css/style.css --no-source-map --quiet-deps",
-    "watch:sass": "sass --watch scss/style.scss css/style.css --quiet-deps",
-    "watch:esbuild": "esbuild ts/script.ts --bundle --outfile=js/script.js --target=es6 --watch",
-    "watch:tsc": "tsc --noEmit --watch",
-    "json-server": "json-server db.json",
-    "dev": "concurrently -n sass,esbuild,tsc,json-server -c magenta,yellow,blue,red \"npm:watch:sass\" \"npm:watch:esbuild\" \"npm:watch:tsc\" \"npm:json-server\""
+    "@types/node": "^26.6.11",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
   }
 }
