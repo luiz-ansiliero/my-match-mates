@@ -1,0 +1,215 @@
+@use '../../scss/base' as *;
+
+.cadastro-card {
+  width: 100%;
+  max-width: 30rem;
+  background-color: $color-fundo;
+  box-shadow: 0 0.75rem 3rem rgba($color-footer-bg, 0.85);
+  gap: 1rem;
+  transition: all 0.3s ease-in-out;
+
+  @media (max-width: 768px) {
+    max-width: 23.875rem;
+    padding: 1.5rem 1rem 1.625rem;
+    gap: 0.875rem;
+  }
+}
+
+.step-badge {
+  background-color: $color-badge-bg;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.0344rem;
+  color: $color-badge-text;
+
+  .step-dot {
+    width: 0.375rem;
+    height: 0.375rem;
+    background-color: $color-btn-entrar;
+    display: inline-block;
+  }
+}
+
+.step-header-box {
+  background-color: $color-input-bg;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+
+  .step-title {
+    color: $color-footer-title;
+    letter-spacing: -0.0313rem;
+    margin: 0;
+  }
+
+  .step-subtitle {
+    font-weight: 400;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.step-section-box {
+  gap: 0.625rem;
+
+  .section-label {
+    font-size: 0.9375rem;
+    color: $color-destaque;
+    margin: 0;
+  }
+
+  .section-desc {
+    margin: 0;
+  }
+}
+
+.checklist-item {
+  .check-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    background-color: $color-footer-title;
+    color: $color-fundo;
+    font-size: 0.625rem;
+    font-weight: 700;
+    box-shadow: 0 0.0625rem 0.1875rem rgba($color-footer-bg, 0.5);
+    flex-shrink: 0;
+  }
+}
+
+.agents-grid-scroll {
+  max-height: 23.75rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+
+  &::-webkit-scrollbar {
+    width: 0.25rem;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba($color-btn-entrar, 0.4);
+    border-radius: 0.25rem;
+  }
+}
+
+#cad-aAgents {
+  input[name='aAgents']:checked + label .agent-card-item {
+    background: radial-gradient(
+      circle at center,
+      rgba($color-primaria, 0.35) 0%,
+      rgba($color-primaria, 0.12) 100%
+    );
+    border-color: $color-primaria;
+    color: $color-primaria;
+    box-shadow:
+      0 0 1rem rgba($color-primaria, 0.55),
+      inset 0 0 0 0.0625rem $color-primaria;
+    transform: translateY(-0.1875rem) scale(1.03);
+
+    .agent-check-badge {
+      background-color: $color-primaria;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+  }
+
+  input[name='aAgents']:disabled + label .agent-card-item {
+    opacity: 0.4;
+    filter: grayscale(85%);
+    border-color: $color-card-border;
+    background-color: $color-fundo;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+
+    &:hover {
+      border-color: $color-card-border;
+      transform: none;
+    }
+
+    .agent-check-badge {
+      opacity: 0.5;
+    }
+  }
+}
+
+#cad-pAgents {
+  input[name='pAgents']:checked + label .agent-card-item {
+    background: radial-gradient(
+      circle at center,
+      rgba($color-primaria, 0.35) 0%,
+      rgba($color-primaria, 0.12) 100%
+    );
+    border-color: $color-primaria;
+    color: $color-primaria;
+    box-shadow:
+      0 0 1rem rgba($color-primaria, 0.55),
+      inset 0 0 0 0.0625rem $color-primaria;
+    transform: translateY(-0.1875rem) scale(1.03);
+
+    .agent-check-badge {
+      background-color: $color-primaria;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+  }
+
+  input[name='pAgents']:disabled + label .agent-card-item {
+    opacity: 0.4;
+    filter: grayscale(85%);
+    border-color: $color-card-border;
+    background-color: $color-fundo;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+
+    &:hover {
+      border-color: $color-card-border;
+      transform: none;
+    }
+
+    .agent-check-badge {
+      opacity: 0.5;
+    }
+  }
+}
+
+#cad-fAgent {
+  input[name='fAgent']:checked + label .agent-card-item {
+    background: radial-gradient(
+      circle at center,
+      rgba($color-gold, 0.35) 0%,
+      rgba($color-gold, 0.12) 100%
+    );
+    border-color: $color-gold;
+    color: $color-gold;
+    box-shadow:
+      0 0 1rem rgba($color-gold, 0.55),
+      inset 0 0 0 0.0625rem $color-gold;
+    transform: translateY(-0.1875rem) scale(1.03);
+
+    .agent-check-badge {
+      background-color: $color-gold;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+  }
+
+  input[name='fAgent']:disabled + label .agent-card-item {
+    opacity: 0.4;
+    filter: grayscale(85%);
+    border-color: $color-card-border;
+    background-color: $color-fundo;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+
+    &:hover {
+      border-color: $color-card-border;
+      transform: none;
+    }
+
+    .agent-check-badge {
+      opacity: 0.5;
+    }
+  }
+}

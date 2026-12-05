@@ -1,3 +1,5 @@
+import $ from 'jquery';
+import 'bootstrap';
 //#region[#820] Types//
 import type {
   rankValorant,
@@ -7,7 +9,7 @@ import type {
   days,
   times,
   communication,
-} from './types';
+} from '../../model/types';
 //#endregion//
 //#region[#000] LoadEvents//
 import {
@@ -16,11 +18,11 @@ import {
   loadSelectedAgents,
   AgentsListLoad,
   rankListload,
-} from './loadEvents';
-import type { agents } from './loadEvents';
+} from '../../service/loadEvents';
+import type { agents } from '../../service/loadEvents';
 //#endregion//
 //#region[#125] Validation//
-import * as validation from './validation';
+import * as validation from '../../util/validation';
 //#endregion//
 interface user {
   username: string;

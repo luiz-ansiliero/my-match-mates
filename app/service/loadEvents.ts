@@ -1,4 +1,5 @@
-import type { agentsValorant } from './types';
+import type { agentsValorant } from '../model/types';
+import $ from 'jquery';
 
 interface tiers {
   tier: number;

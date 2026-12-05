@@ -14,18 +14,18 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="./perfil.scss" />
   </head>
   <body class="d-flex flex-column min-vh-100">
     <!-- #region [rgba(74, 144, 226, 0.15)] Geral e Compartilhado -->
     <header class="z-content navbar navbar-expand-lg navbar-explorar px-4">
       <div class="container-fluid">
         <div class="d-flex align-items-center gap-3">
-          <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+          <a href="../home/index.html" class="d-flex align-items-center gap-2 text-decoration-none">
             <figure
               class="logo-nav-box d-flex align-items-center justify-content-center rounded-3 mb-0"
             >
-              <img src="img/logo.webp" alt="MM" />
+              <img src="../../logo.webp" alt="MM" />
             </figure>
             <span class="brand-title fw-bold text-white d-none d-md-inline">MY MATCH MATES</span>
           </a>
@@ -41,8 +41,8 @@
 
         <div class="d-flex align-items-center gap-4">
           <nav class="d-none d-md-flex align-items-center gap-3">
-            <a href="index.html" class="nav-link-explorar">EXPLORAR</a>
-            <a href="perfil.html" class="nav-btn-explorar active">MEU PERFIL</a>
+            <a href="../home/index.html" class="nav-link-explorar">EXPLORAR</a>
+            <a href="./index.html" class="nav-btn-explorar active">MEU PERFIL</a>
           </nav>
 
           <figure class="user-profile-pill d-flex align-items-center gap-2 mb-0">
@@ -451,7 +451,7 @@
       aria-label="Navegação mobile"
     >
       <a
-        href="index.html"
+        href="../home/index.html"
         class="mobile-nav-item active d-flex flex-column align-items-center justify-content-center text-decoration-none"
       >
         <i class="bi bi-broadcast"></i>
@@ -459,7 +459,7 @@
       </a>
 
       <a
-        href="perfil.html"
+        href="./index.html"
         class="mobile-nav-item d-flex flex-column align-items-center justify-content-center text-decoration-none"
       >
         <i class="bi bi-person-badge-fill"></i>
@@ -467,5 +467,6 @@
       </a>
     </nav>
     <!-- #endregion -->
+    <script type="module" src="./perfil.ts"></script>
   </body>
 </html>

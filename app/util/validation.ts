@@ -1,3 +1,5 @@
+import $ from 'jquery';
+
 export function passVal0(userInput: HTMLInputElement): boolean {
   return userInput.value.length >= 4;
 }
