@@ -39,9 +39,6 @@ interface user {
   communication: communication[];
 }
 
-type UsersDictionary = {
-  [username: string]: User;
-};
 class User {
   private username: string = '';
   private password: string = '';
@@ -148,10 +145,12 @@ $(function () {
   $('.next').on('click', function () {
     iTab++;
     $(`#tab-${iTab}`).trigger('click');
+    (document.activeElement as HTMLElement)?.blur();
   });
   $('.back').on('click', function () {
     iTab--;
     $(`#tab-${iTab}`).trigger('click');
+    (document.activeElement as HTMLElement)?.blur();
   });
 
   //#region [rgba(231, 76, 60, 0.15)] Cadastro Passo 1 - Credenciais//
@@ -462,21 +461,24 @@ $(function () {
     },
   );
   //#endregion//
-  $('#form-cadastro').on('submit', function (event: JQuery.SubmitEvent) {
+  $('#form-cadastro').on('submit', async function (event: JQuery.SubmitEvent) {
     event.preventDefault();
 
     const USERNAME = String($('#cad-username').val());
     const PASSWORD = String($('#cad-password').val());
     const RIOTID = String($('#cad-riotid').val()).trim();
     const RANK = String($("input[name = 'rank']:checked").val()) as rankValorant;
-    const SRANK = String($('input[name=sub]:checked').val()) as subdivisionRank;
+    const SRANK =
+      $('input[name=sub]:checked').length > 0
+        ? (String($("input[name = 'sub']:checked").val()) as subdivisionRank)
+        : '';
     let ROLES: rolesValorant[] = [];
     $("input[name = 'roles']:checked").each(function () {
       ROLES.push(String($(this).val()) as rolesValorant);
     });
-    const QAGENTS: agentsValorant[] = [];
-    $("input[name = 'qAgents']:checked").each(function () {
-      QAGENTS.push(String($(this).val()) as agentsValorant);
+    const AAGENTS: agentsValorant[] = [];
+    $("input[name = 'aAgents']:checked").each(function () {
+      AAGENTS.push(String($(this).val()) as agentsValorant);
     });
     const PAGENTS: agentsValorant[] = [];
     $("input[name = 'pAgents']:checked").each(function () {
@@ -496,19 +498,36 @@ $(function () {
       COMMUNICATION.push(String($(this).val()) as communication);
     });
 
-    const Users = new User(
+    const users = new User(
       USERNAME,
       PASSWORD,
       RIOTID,
       RANK,
       SRANK,
       ROLES,
-      QAGENTS,
+      AAGENTS,
       PAGENTS,
       FAGENT,
       DAYS,
       TIMES,
       COMMUNICATION,
     );
+    try {
+      const response = await fetch('http://localhost:3000/users', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(users),
+      });
+      if (!response.ok) {
+        throw new Error(`Erro HTTP${response.status}`);
+      }
+      await response.json();
+      window.location.href = '../../index.html';
+    } catch (error) {
+      console.log('Falha ao tentar salvar', error);
+      alert('Não foi possível finalizar o cadastro');
+    }
   });
 });

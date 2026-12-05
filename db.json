@@ -7,13 +7,68 @@
       "riotID": "doll#id",
       "rank": "Ferro",
       "sRank": "I",
-      "roles": ["Duelista"],
-      "qAgents": ["Tejo", "Gekko"],
-      "pAgents": ["Tejo"],
+      "roles": [
+        "Duelista"
+      ],
+      "qAgents": [
+        "Tejo",
+        "Gekko"
+      ],
+      "pAgents": [
+        "Tejo"
+      ],
       "fAgent": "Gekko",
-      "aDays": ["Sex", "Sab", "Dom"],
-      "aTimes": ["Man", "Noi", "Mad"],
-      "communication": ["Discord", "Voip"]
+      "aDays": [
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Man",
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Discord",
+        "Voip"
+      ]
+    },
+    {
+      "username": "TestDollCad",
+      "password": "Test1!",
+      "riotID": "test#doll",
+      "rank": "FERRO",
+      "sRank": "I",
+      "roles": [
+        "Duelista"
+      ],
+      "qAgents": [
+        "Gekko",
+        "Fade",
+        "Breach",
+        "Raze",
+        "Chamber",
+        "Cypher",
+        "Sova",
+        "Miks"
+      ],
+      "pAgents": [
+        "Sova",
+        "Miks"
+      ],
+      "fAgent": "Gekko",
+      "aDays": [
+        "Seg",
+        "Dom"
+      ],
+      "aTimes": [
+        "Mad"
+      ],
+      "communication": [
+        "Discord"
+      ],
+      "id": "XwXL0ZiCwBc"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
