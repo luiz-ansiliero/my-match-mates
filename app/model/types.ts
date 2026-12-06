@@ -60,7 +60,7 @@ export class User {
   private aTimes: times[] = [];
   private communication: communication[] = [];
   private available: boolean;
-  private id: string;
+  private id?: string;
 
   public constructor(
     username: string,
@@ -76,7 +76,7 @@ export class User {
     aTimes: times[],
     communication: communication[],
     available: boolean,
-    id: string,
+    id?: string,
   ) {
     this.username = username;
     this.password = password;
@@ -103,7 +103,7 @@ export class User {
       this.communication.push(communication[i] as communication);
     }
     this.available = available ?? true;
-    this.id = id;
+    if (id) this.id = id;
   }
 
   public getUsername(): string {
@@ -158,7 +158,7 @@ export class User {
   public getCommunication(): communication[] {
     return this.communication;
   }
-  public getID(): string {
+  public getID(): string | undefined {
     return this.id;
   }
   public static fromJSON(userData: any): User {

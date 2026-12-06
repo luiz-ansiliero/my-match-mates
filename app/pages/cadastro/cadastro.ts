@@ -1,5 +1,8 @@
-import $ from 'jquery';
+import $ from './../../service/jQueryGolbal';
 import 'bootstrap';
+import 'bootstrap';
+import 'jquery-toast-plugin';
+import 'jquery-toast-plugin/dist/jquery.toast.min.css';
 //#region[#820] Types//
 import type {
   rankValorant,
@@ -409,6 +412,7 @@ $(function () {
       DAYS,
       TIMES,
       COMMUNICATION,
+      true,
     );
     try {
       const response = await fetch('http://localhost:3000/users', {
@@ -422,10 +426,27 @@ $(function () {
         throw new Error(`Erro HTTP${response.status}`);
       }
       await response.json();
-      window.location.href = '../../index.html';
+      $.toast({
+        heading: 'Cadastro concluído!',
+        text: 'Redirecionando para o login...',
+        icon: 'success',
+        position: 'bottom-right',
+        loaderBg: '#fff',
+        hideAfter: 1800,
+      });
+      setTimeout(() => {
+        window.location.href = '../../index.html';
+      }, 1800);
     } catch (error) {
       console.log('Falha ao tentar salvar', error);
       alert('Não foi possível finalizar o cadastro');
+      $.toast({
+        heading: 'Erro no cadastro',
+        text: 'Não foi possível finalizar o cadastro. Tente novamente.',
+        icon: 'error',
+        position: 'bottom-right',
+        hideAfter: 3000,
+      });
     }
   });
 });

@@ -24,6 +24,14 @@
   background-color: $color-input-inner;
   border: 0.0625rem solid $color-card-border;
   height: 2.625rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: $color-primaria;
+    box-shadow: 0 0 0 0.15rem rgba($color-primaria, 0.2);
+  }
 
   .riot-at-addon {
     width: 2.375rem;
@@ -32,5 +40,245 @@
     font-size: 0.875rem;
     font-weight: 700;
     border-right: 0.0625rem solid $color-card-border;
+  }
+}
+
+// --- Estados de seleção dos inputs ---
+
+input[name='sRank']:checked + .btn-division {
+  background-color: $color-primaria;
+  border-color: $color-primaria;
+  color: $color-destaque;
+  font-weight: 700;
+}
+
+input[name='sRank']:disabled + .btn-division {
+  opacity: 0.35;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+input[name='roles']:checked + .role-card-item {
+  background-color: rgba($color-primaria, 0.14);
+  border-color: $color-primaria;
+  box-shadow: 0 0 0 0.0625rem rgba($color-primaria, 0.4);
+
+  .role-title {
+    color: $color-destaque;
+  }
+
+  .check-circle {
+    background-color: $color-primaria;
+    border-color: $color-primaria;
+  }
+}
+
+input[name='aTimes']:checked + .slot-card-item {
+  background-color: rgba($color-primaria, 0.14);
+  border-color: $color-primaria;
+
+  .slot-name {
+    color: $color-destaque;
+  }
+
+  .slot-time {
+    color: $color-primaria;
+  }
+}
+
+input[name='aDays']:checked + .btn-day-pill {
+  background-color: $color-primaria;
+  border-color: $color-primaria;
+  color: $color-destaque;
+  font-weight: 700;
+}
+
+input[name='communication']:checked + .comm-card-item {
+  background-color: rgba($color-primaria, 0.14);
+  border-color: $color-primaria;
+  color: $color-destaque;
+
+  i {
+    color: $color-primaria;
+  }
+}
+
+#perfil-ranks {
+  input:checked + label {
+    background-color: rgba($color-primaria, 0.16);
+    border-color: $color-primaria;
+    box-shadow: 0 0 0 0.0625rem rgba($color-primaria, 0.45);
+  }
+}
+
+.btn-division,
+.role-card-item,
+.slot-card-item,
+.btn-day-pill,
+.comm-card-item {
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: rgba($color-primaria, 0.6);
+  }
+}
+
+// --- Cards de Agentes ---
+
+.agent-card-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.65rem;
+  background: rgba($color-destaque, 0.04);
+  border: 2px solid $color-card-border;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  user-select: none;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba($color-destaque, 0.25);
+    background: rgba($color-destaque, 0.08);
+  }
+}
+
+.agent-avatar {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 0.4rem;
+  filter: grayscale(35%);
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+
+.agent-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba($color-destaque, 0.85);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.agent-role {
+  font-size: 0.7rem;
+  color: rgba($color-destaque, 0.55);
+  margin-top: 0.15rem;
+}
+
+.agent-check-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: $color-destaque;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+// Estado selecionado comum
+input[type='checkbox']:checked + label {
+  .agent-avatar {
+    filter: grayscale(0%);
+    transform: scale(1.04);
+  }
+
+  .agent-name {
+    color: $color-destaque;
+  }
+
+  .agent-check-badge {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 1. APTOS ($color-status-online)
+input[name='aAgents']:checked + label,
+input[id^='a']:checked + label {
+  .agent-card-item {
+    border-color: $color-status-online;
+    background: rgba($color-status-online, 0.14);
+    box-shadow: 0 0 12px rgba($color-status-online, 0.25);
+  }
+
+  .agent-check-badge {
+    background-color: $color-status-online;
+
+    &::after {
+      content: '✓';
+    }
+  }
+}
+
+// 2. PREFERIDOS ($color-primaria)
+input[name='pAgents']:checked + label,
+input[id^='p']:checked + label {
+  .agent-card-item {
+    border-color: $color-primaria;
+    background: rgba($color-primaria, 0.16);
+    box-shadow: 0 0 14px rgba($color-primaria, 0.3);
+  }
+
+  .agent-check-badge {
+    background-color: $color-primaria;
+
+    &::after {
+      content: '♥';
+    }
+  }
+}
+
+// 3. FAVORITO ($color-gold / $color-gold-glow)
+input[name='fAgent']:checked + label .agent-card-item,
+input[id^='f']:checked + label .agent-card-item,
+input[type='checkbox']:checked + label .agent-card-item.is-favorito,
+.agent-card-item.is-favorito {
+  border-color: $color-gold;
+  background: rgba($color-gold, 0.18);
+  box-shadow: 0 0 16px rgba($color-gold-glow, 0.45);
+
+  .agent-avatar {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+
+  .agent-name {
+    color: $color-gold;
+  }
+
+  .agent-check-badge {
+    opacity: 1;
+    transform: scale(1);
+    background-color: $color-gold;
+    color: $color-fundo;
+
+    &::after {
+      content: '★';
+    }
   }
 }

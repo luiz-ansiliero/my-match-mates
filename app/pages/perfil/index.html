@@ -31,12 +31,6 @@
           </a>
 
           <span class="badge-duo rounded-pill px-2 py-1 d-none d-md-inline">VALORANT DUO</span>
-
-          <p class="d-none d-xl-flex align-items-center gap-2 ms-2 mb-0 online-counter">
-            <span class="status-dot"></span>
-            <strong class="text-white">142</strong>
-            <span class="text-muted-custom">jogadores disponíveis</span>
-          </p>
         </div>
 
         <div class="d-flex align-items-center gap-4">
@@ -45,28 +39,18 @@
             <a href="./index.html" class="nav-btn-explorar active">MEU PERFIL</a>
           </nav>
 
-          <figure class="user-profile-pill d-flex align-items-center gap-2 mb-0">
-            <img
-              src="img/agents/reyna.webp"
-              alt="Avatar"
-              class="user-avatar rounded-3"
-              onerror="this.src = 'https://placehold.co/40x40/ff4654/ffffff?text=R'"
-            />
-            <figcaption class="d-flex flex-column lh-sm">
-              <span class="user-name fw-bold text-white">ImpostoDeReyna</span>
-              <span class="user-status">Online</span>
-            </figcaption>
-          </figure>
+          <figure
+            id="miniperfil"
+            class="user-profile-pill d-flex align-items-center gap-2 mb-0"
+          ></figure>
         </div>
       </div>
-      <!-- #region [rgba(74, 144, 226, 0.15)] Geral e Compartilhado -->
-      <!-- #endregion -->
     </header>
     <!-- #endregion -->
 
     <!-- #region [rgba(233, 30, 99, 0.15)] Tela Meu Perfil -->
     <main class="flex-grow-1 py-4 px-3 px-md-4">
-      <div class="container-fluid">
+      <form id="edit-perfil" class="container-fluid">
         <header class="mb-4 col-12 col-lg-7">
           <h1 class="fs-2 fw-bold text-white mb-2">CONFIGURAR PERFIL DE JOGO</h1>
           <p class="small text-muted-custom mb-3">
@@ -100,13 +84,16 @@
                     >
                     <input
                       type="text"
+                      name="riotID"
+                      id="perfil-riotid"
                       class="form-control bg-transparent border-0 shadow-none text-white fw-bold h-100"
-                      value="ImpostoDeReyna#2204"
-                      readonly
+                      value=""
+                      required
                     />
                   </div>
                   <button
                     type="button"
+                    id="btn-copiar-riotid"
                     class="btn-outline-dark-custom d-flex align-items-center gap-2 px-3 rounded-2"
                   >
                     <i class="bi bi-copy"></i> Copiar
@@ -129,71 +116,24 @@
                   Selecione o elo em que você está para encontrar jogadores do seu nível!
                 </p>
 
-                <ul class="row g-3 list-unstyled mb-0">
-                  <li class="col-6 col-sm-3">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/ferro.webp" alt="Ferro" />
-                      <figcaption class="rank-name">Ferro</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col-6 col-sm-3">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/bronze.webp" alt="Bronze" />
-                      <figcaption class="rank-name">Bronze</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col-6 col-sm-3">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/prata.webp" alt="Prata" />
-                      <figcaption class="rank-name">Prata</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col-6 col-sm-3">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/ouro.webp" alt="Ouro" />
-                      <figcaption class="rank-name">Ouro</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col-6 col-sm-3">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/platina.webp" alt="Platina" />
-                      <figcaption class="rank-name">Platina</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col-6 col-sm-3">
-                    <figure class="rank-card-item active mb-0">
-                      <img src="img/ranks/diamante.webp" alt="Diamante" />
-                      <figcaption class="rank-name">Diamante</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col-6 col-sm-3">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/ascendente.webp" alt="Ascendente" />
-                      <figcaption class="rank-name">Ascendente</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col-6 col-sm-3">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/imortal.webp" alt="Imortal" />
-                      <figcaption class="rank-name">Imortal</figcaption>
-                    </figure>
-                  </li>
-                  <li class="col-6 col-sm-3">
-                    <figure class="rank-card-item mb-0">
-                      <img src="img/ranks/radiante.webp" alt="Radiante" />
-                      <figcaption class="rank-name">Radiante</figcaption>
-                    </figure>
-                  </li>
-                </ul>
+                <ul id="perfil-ranks" class="row row-cols-3 g-3 list-unstyled mb-0"></ul>
 
                 <footer class="d-flex justify-content-center mt-4">
-                  <nav class="tier-division-bar px-3 py-2 rounded-3">
+                  <fieldset
+                    class="tier-division-bar px-3 py-2 rounded-3 border-0 m-0 d-flex align-items-center gap-1"
+                  >
                     <span class="division-label">Posição atual:</span>
                     <strong class="pos-rank me-1">Diamante</strong>
-                    <button type="button" class="btn-division">I</button>
-                    <button type="button" class="btn-division active">II</button>
-                    <button type="button" class="btn-division">III</button>
-                  </nav>
+
+                    <input type="radio" name="sRank" id="div-I" value="I" class="d-none" />
+                    <label for="div-I" class="btn-division mb-0">I</label>
+
+                    <input type="radio" name="sRank" id="div-II" value="II" class="d-none" />
+                    <label for="div-II" class="btn-division mb-0">II</label>
+
+                    <input type="radio" name="sRank" id="div-III" value="III" class="d-none" />
+                    <label for="div-III" class="btn-division mb-0">III</label>
+                  </fieldset>
                 </footer>
               </section>
             </article>
@@ -208,50 +148,81 @@
                   <span class="agent-stat-pill dark">Até duas</span>
                 </header>
 
-                <ul class="row g-3 list-unstyled mb-0">
+                <ul id="perfil-roles" class="row g-3 list-unstyled mb-0">
                   <li class="col-12 col-sm-6">
-                    <div class="role-card-item active py-3 px-3">
+                    <input
+                      type="checkbox"
+                      name="roles"
+                      id="role-controlador"
+                      value="Controlador"
+                      class="d-none"
+                    />
+                    <label for="role-controlador" class="role-card-item py-3 px-3 w-100 mb-0">
                       <span class="d-flex align-items-center gap-2">
                         <span class="val-role-icon">
-                          <img src="img/roles/controlador.webp" alt="contr" />
+                          <img src="../../roles/controlador.webp" alt="Controlador" />
                         </span>
                         <span class="role-title">Controlador</span>
                       </span>
-                      <span class="check-circle"><i class="bi bi-check"></i></span>
-                    </div>
+                      <span class="check-circle"></span>
+                    </label>
                   </li>
+
                   <li class="col-12 col-sm-6">
-                    <div class="role-card-item active py-3 px-3">
+                    <input
+                      type="checkbox"
+                      name="roles"
+                      id="role-duelista"
+                      value="Duelista"
+                      class="d-none"
+                    />
+                    <label for="role-duelista" class="role-card-item py-3 px-3 w-100 mb-0">
                       <span class="d-flex align-items-center gap-2">
                         <span class="val-role-icon">
-                          <img src="img/roles/duelista.webp" alt="duelista" />
+                          <img src="../../roles/duelista.webp" alt="Duelista" />
                         </span>
                         <span class="role-title">Duelista</span>
                       </span>
-                      <span class="check-circle"><i class="bi bi-check"></i></span>
-                    </div>
+                      <span class="check-circle"></span>
+                    </label>
                   </li>
+
                   <li class="col-12 col-sm-6">
-                    <div class="role-card-item py-3 px-3">
+                    <input
+                      type="checkbox"
+                      name="roles"
+                      id="role-iniciador"
+                      value="Iniciador"
+                      class="d-none"
+                    />
+                    <label for="role-iniciador" class="role-card-item py-3 px-3 w-100 mb-0">
                       <span class="d-flex align-items-center gap-2">
                         <span class="val-role-icon">
-                          <img src="img/roles/iniciador.webp" alt="iniciador" />
+                          <img src="../../roles/iniciador.webp" alt="Iniciador" />
                         </span>
                         <span class="role-title">Iniciador</span>
                       </span>
                       <span class="check-circle"></span>
-                    </div>
+                    </label>
                   </li>
+
                   <li class="col-12 col-sm-6">
-                    <div class="role-card-item py-3 px-3">
+                    <input
+                      type="checkbox"
+                      name="roles"
+                      id="role-sentinela"
+                      value="Sentinela"
+                      class="d-none"
+                    />
+                    <label for="role-sentinela" class="role-card-item py-3 px-3 w-100 mb-0">
                       <span class="d-flex align-items-center gap-2">
                         <span class="val-role-icon">
-                          <img src="img/roles/sentinela.webp" alt="sentinela" />
+                          <img src="../../roles/sentinela.webp" alt="Sentinela" />
                         </span>
                         <span class="role-title">Sentinela</span>
                       </span>
                       <span class="check-circle"></span>
-                    </div>
+                    </label>
                   </li>
                 </ul>
               </section>
@@ -269,85 +240,91 @@
                     <h2 class="fs-6 fw-bold text-white m-0">Agentes</h2>
                   </span>
                   <div class="d-flex align-items-center gap-2">
-                    <span class="agent-stat-pill gold">1 Favorito</span>
-                    <span class="agent-stat-pill red">2 preferidos</span>
-                    <span class="agent-stat-pill dark">8 aptos</span>
+                    <span id="stat-favorito" class="agent-stat-pill red"
+                      >1 Clique para Preferido</span
+                    >
+                    <span id="stat-preferidos" class="agent-stat-pill gold"
+                      >2 cliques para Favoritar</span
+                    >
+                    <span id="stat-aptos" class="agent-stat-pill dark">8 aptos</span>
                   </div>
                 </header>
 
-                <ul class="row g-2 mb-3 list-unstyled">
-                  <li class="col-3">
-                    <figure class="agent-card-item preferred mb-0">
-                      <span class="agent-check-badge red"><i class="bi bi-check"></i></span>
-                      <span class="badge-status-sub"><i class="bi bi-star-fill"></i></span>
-                      <img src="img/agents/reyna.webp" alt="Reyna" class="agent-avatar" />
-                      <figcaption class="agent-name">Reyna</figcaption>
-                      <span class="agent-role">Duelista</span>
-                    </figure>
-                  </li>
-                  <li class="col-3">
-                    <figure class="agent-card-item preferred mb-0">
-                      <span class="agent-check-badge red"><i class="bi bi-check"></i></span>
-                      <img src="img/agents/omen.webp" alt="Omen" class="agent-avatar" />
-                      <figcaption class="agent-name">Omen</figcaption>
-                      <span class="agent-role">Controlador</span>
-                    </figure>
-                  </li>
-                  <li class="col-3">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"><i class="bi bi-check"></i></span>
-                      <img src="img/agents/jett.webp" alt="Jett" class="agent-avatar" />
-                      <figcaption class="agent-name">Jett</figcaption>
-                      <span class="agent-role">Duelista</span>
-                    </figure>
-                  </li>
-                  <li class="col-3">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"><i class="bi bi-check"></i></span>
-                      <img src="img/agents/killjoy.webp" alt="Killjoy" class="agent-avatar" />
-                      <figcaption class="agent-name">Killjoy</figcaption>
-                      <span class="agent-role">Sentinela</span>
-                    </figure>
-                  </li>
-                  <li class="col-3">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"><i class="bi bi-check"></i></span>
-                      <img src="img/agents/sova.webp" alt="Sova" class="agent-avatar" />
-                      <figcaption class="agent-name">Sova</figcaption>
-                      <span class="agent-role">Iniciador</span>
-                    </figure>
-                  </li>
-                  <li class="col-3">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"><i class="bi bi-check"></i></span>
-                      <img src="img/agents/viper.webp" alt="Viper" class="agent-avatar" />
-                      <figcaption class="agent-name">Viper</figcaption>
-                      <span class="agent-role">Controlador</span>
-                    </figure>
-                  </li>
-                  <li class="col-3">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"><i class="bi bi-check"></i></span>
-                      <img src="img/agents/fade.webp" alt="Fade" class="agent-avatar" />
-                      <figcaption class="agent-name">Fade</figcaption>
-                      <span class="agent-role">Iniciador</span>
-                    </figure>
-                  </li>
-                  <li class="col-3">
-                    <figure class="agent-card-item mb-0">
-                      <span class="agent-check-badge"><i class="bi bi-check"></i></span>
-                      <img src="img/agents/clove.webp" alt="Clove" class="agent-avatar" />
-                      <figcaption class="agent-name">Clove</figcaption>
-                      <span class="agent-role">Controlador</span>
-                    </figure>
-                  </li>
-                </ul>
+                <ul id="perfil-agentes" class="row row-cols-4 g-2 mb-3 list-unstyled"></ul>
 
-                <button type="button" class="btn btn-red w-100 fw-bold small py-2 rounded-3">
+                <button
+                  type="button"
+                  id="btn-editar-agentes"
+                  class="btn btn-red w-100 fw-bold small py-2 rounded-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modal-editar-agentes"
+                >
                   Editar seleção
                 </button>
               </section>
             </article>
+
+            <div
+              class="modal fade"
+              id="modal-editar-agentes"
+              tabindex="-1"
+              aria-labelledby="modalEditarAgentesLabel"
+              aria-hidden="true"
+            >
+              <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+                <div
+                  class="modal-content panel-card border border-secondary border-opacity-25 text-white"
+                >
+                  <header class="modal-header border-bottom border-secondary border-opacity-25">
+                    <div class="d-flex flex-column gap-1">
+                      <h2
+                        id="modalEditarAgentesLabel"
+                        class="fs-5 fw-bold m-0 d-flex align-items-center gap-2"
+                      >
+                        <i class="bi bi-person-check-fill text-primary"></i>
+                        Selecionar Agentes
+                      </h2>
+                      <small class="text-secondary">Escolha até 8 agentes aptos</small>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-close btn-close-white"
+                      data-bs-dismiss="modal"
+                      aria-label="Fechar"
+                    ></button>
+                  </header>
+
+                  <div class="modal-body">
+                    <div class="tab-content">
+                      <div class="tab-pane fade show active" id="pane-favorito" role="tabpanel">
+                        <ul
+                          id="modal-agentes-aptos"
+                          class="row row-cols-3 row-cols-sm-4 row-cols-md-5 g-2 list-unstyled mb-0"
+                        ></ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <footer class="modal-footer border-top border-secondary border-opacity-25">
+                    <button
+                      type="button"
+                      class="btn btn-secondary btn-cadastrar fw-bold px-4 rounded-2"
+                      data-bs-dismiss="modal"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-confirmar-agentes"
+                      class="btn btn-red fw-bold px-4 rounded-2"
+                      data-bs-dismiss="modal"
+                    >
+                      Confirmar seleção
+                    </button>
+                  </footer>
+                </div>
+              </div>
+            </div>
 
             <article class="profile-outer-frame">
               <section class="panel-card p-3 p-md-4">
@@ -357,43 +334,60 @@
                 </header>
 
                 <p class="small text-secondary mb-2">Faixa horária habitual:</p>
-                <ul class="row g-2 mb-3 list-unstyled">
+                <ul id="perfil-horarios" class="row g-2 mb-3 list-unstyled">
                   <li class="col-6">
-                    <div class="slot-card-item">
+                    <input type="checkbox" name="aTimes" id="time-Man" value="Man" class="d-none" />
+                    <label for="time-Man" class="slot-card-item w-100 mb-0">
                       <span class="slot-name">Manhã</span>
                       <span class="slot-time">08h - 12h</span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col-6">
-                    <div class="slot-card-item">
+                    <input type="checkbox" name="aTimes" id="time-Tar" value="Tar" class="d-none" />
+                    <label for="time-Tar" class="slot-card-item w-100 mb-0">
                       <span class="slot-name">Tarde</span>
                       <span class="slot-time">13h - 18h</span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col-6">
-                    <div class="slot-card-item active">
+                    <input type="checkbox" name="aTimes" id="time-Noi" value="Noi" class="d-none" />
+                    <label for="time-Noi" class="slot-card-item w-100 mb-0">
                       <span class="slot-name">Noite</span>
                       <span class="slot-time">19h - 00h</span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col-6">
-                    <div class="slot-card-item active">
+                    <input type="checkbox" name="aTimes" id="time-Mad" value="Mad" class="d-none" />
+                    <label for="time-Mad" class="slot-card-item w-100 mb-0">
                       <span class="slot-name">Madrugada</span>
                       <span class="slot-time">00h - 05h</span>
-                    </div>
+                    </label>
                   </li>
                 </ul>
 
                 <p class="small text-secondary mb-2">Dias ativos na semana:</p>
-                <nav class="row d-flex gap-2">
-                  <button type="button" class="col-1 btn-day-pill">Seg</button>
-                  <button type="button" class="col-1 btn-day-pill">Ter</button>
-                  <button type="button" class="col-1 btn-day-pill">Qua</button>
-                  <button type="button" class="col-1 btn-day-pill">Qui</button>
-                  <button type="button" class="col-1 btn-day-pill active">Sex</button>
-                  <button type="button" class="col-1 btn-day-pill active">Sáb</button>
-                  <button type="button" class="col-1 btn-day-pill active">Dom</button>
-                </nav>
+                <fieldset id="perfil-dias" class="row d-flex gap-2 border-0 p-0 m-0">
+                  <input type="checkbox" name="aDays" id="day-Seg" value="Seg" class="d-none" />
+                  <label for="day-Seg" class="col-1 btn-day-pill text-center mb-0">Seg</label>
+
+                  <input type="checkbox" name="aDays" id="day-Ter" value="Ter" class="d-none" />
+                  <label for="day-Ter" class="col-1 btn-day-pill text-center mb-0">Ter</label>
+
+                  <input type="checkbox" name="aDays" id="day-Qua" value="Qua" class="d-none" />
+                  <label for="day-Qua" class="col-1 btn-day-pill text-center mb-0">Qua</label>
+
+                  <input type="checkbox" name="aDays" id="day-Qui" value="Qui" class="d-none" />
+                  <label for="day-Qui" class="col-1 btn-day-pill text-center mb-0">Qui</label>
+
+                  <input type="checkbox" name="aDays" id="day-Sex" value="Sex" class="d-none" />
+                  <label for="day-Sex" class="col-1 btn-day-pill text-center mb-0">Sex</label>
+
+                  <input type="checkbox" name="aDays" id="day-Sab" value="Sab" class="d-none" />
+                  <label for="day-Sab" class="col-1 btn-day-pill text-center mb-0">Sáb</label>
+
+                  <input type="checkbox" name="aDays" id="day-Dom" value="Dom" class="d-none" />
+                  <label for="day-Dom" class="col-1 btn-day-pill text-center mb-0">Dom</label>
+                </fieldset>
               </section>
             </article>
 
@@ -404,31 +398,60 @@
                   <h2 class="fs-6 fw-bold text-white m-0">Comunicação e bate-papo</h2>
                 </header>
 
-                <ul class="row g-2 list-unstyled mb-0">
+                <ul id="perfil-comm" class="row g-2 list-unstyled mb-0">
                   <li class="col-4">
-                    <div class="comm-card-item active">
+                    <input
+                      type="checkbox"
+                      name="communication"
+                      id="comm-Voip"
+                      value="Voip"
+                      class="d-none"
+                    />
+                    <label for="comm-Voip" class="comm-card-item w-100 mb-0">
                       <i class="bi bi-mic-fill"></i>
                       <span class="comm-name">Microfone</span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col-4">
-                    <div class="comm-card-item active">
+                    <input
+                      type="checkbox"
+                      name="communication"
+                      id="comm-Discord"
+                      value="Discord"
+                      class="d-none"
+                    />
+                    <label for="comm-Discord" class="comm-card-item w-100 mb-0">
                       <i class="bi bi-discord"></i>
                       <span class="comm-name">Discord Call</span>
-                    </div>
+                    </label>
                   </li>
                   <li class="col-4">
-                    <div class="comm-card-item">
+                    <input
+                      type="checkbox"
+                      name="communication"
+                      id="comm-Chat"
+                      value="Chat"
+                      class="d-none"
+                    />
+                    <label for="comm-Chat" class="comm-card-item w-100 mb-0">
                       <i class="bi bi-chat-dots"></i>
                       <span class="comm-name">Chat/ping</span>
-                    </div>
+                    </label>
                   </li>
                 </ul>
               </section>
             </article>
+
+            <button
+              type="submit"
+              id="btn-salvar-perfil"
+              class="btn btn-red w-100 fw-bold py-2 rounded-3"
+            >
+              Salvar alterações
+            </button>
           </div>
         </div>
-      </div>
+      </form>
     </main>
     <!-- #endregion -->
 
@@ -452,7 +475,7 @@
     >
       <a
         href="../home/index.html"
-        class="mobile-nav-item active d-flex flex-column align-items-center justify-content-center text-decoration-none"
+        class="mobile-nav-item d-flex flex-column align-items-center justify-content-center text-decoration-none"
       >
         <i class="bi bi-broadcast"></i>
         <span>EXPLORAR</span>
@@ -460,7 +483,7 @@
 
       <a
         href="./index.html"
-        class="mobile-nav-item d-flex flex-column align-items-center justify-content-center text-decoration-none"
+        class="mobile-nav-item active d-flex flex-column align-items-center justify-content-center text-decoration-none"
       >
         <i class="bi bi-person-badge-fill"></i>
         <span>MEU PERFIL</span>

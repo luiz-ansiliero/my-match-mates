@@ -537,7 +537,7 @@
         "Jett"
       ],
       "pAgents": [
-        "Chamber",
+        "Clove",
         "Jett"
       ],
       "fAgent": "Chamber",
@@ -1143,6 +1143,90 @@
       ],
       "available": true,
       "id": "BxHgAEBjBt4"
+    },
+    {
+      "username": "PiaDaPanca",
+      "password": "a!sD2",
+      "riotID": "PiadaPanca#Cria",
+      "rank": "FERRO",
+      "sRank": "II",
+      "roles": [
+        "Controlador",
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Killjoy",
+        "Harbor",
+        "Hush",
+        "Phoenix",
+        "Brimstone",
+        "Waylay",
+        "Reyna",
+        "Omen"
+      ],
+      "pAgents": [
+        "Brimstone",
+        "Omen"
+      ],
+      "fAgent": "Omen",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Chat"
+      ],
+      "available": true,
+      "id": "yO_4b5pVciw"
+    },
+    {
+      "username": "Junior",
+      "password": "Junior12@",
+      "riotID": "Junior#bot",
+      "rank": "PLATINA",
+      "sRank": "I",
+      "roles": [
+        "Duelista"
+      ],
+      "qAgents": [
+        "Raze",
+        "Hush",
+        "Phoenix",
+        "Iso",
+        "Clove",
+        "Sage",
+        "Reyna",
+        "Jett"
+      ],
+      "pAgents": [
+        "Sage",
+        "Reyna"
+      ],
+      "fAgent": "Jett",
+      "aDays": [
+        "Seg",
+        "Ter",
+        "Qua",
+        "Qui",
+        "Sex",
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Tar",
+        "Noi",
+        "Mad"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "available": true,
+      "id": "joIqyhcUoVk"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
