@@ -1,5 +1,7 @@
-import $ from 'jquery';
+import $ from '../../service/jQueryGolbal';
 import 'bootstrap';
+import 'jquery-toast-plugin';
+import 'jquery-toast-plugin/dist/jquery.toast.min.css';
 import {
   User,
   type communication,
@@ -46,14 +48,44 @@ $(async function () {
     console.log('não foi possível acessar o banco de dados', error);
     return;
   }
-  //#region[#123]//
-  const fltdisponivel = `<p class="d-flex align-items-baseline gap-2 mb-0">
-                  <strong class="fs-3 lh-1 text-white">${otherUsers.filter((user) => user.getATimes().some((turno) => usuario.getATimes().includes(turno))).length}</strong>
-                  <span class="small text-muted-custom">Jogadores disponíveis</span>
-                </p>
-                <span class="small text-secondary">Turnos ${usuario.getATimes().join(', ')}</span>`;
-  $('#flt-disponivel').append(fltdisponivel);
+  //#region[#252]//
+  $('.lobby-switch').on('click', async function () {
+    if (!usuario) return;
+    const novoStatus = !usuario.isAvailable();
+    usuario.setAvailable(novoStatus);
+    try {
+      const response = await fetch(`http://localhost:3000/users/${usuario.getID()}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ available: novoStatus }),
+      });
+      if (!response.ok) {
+        throw new Error(`Erro HTTP ${response.status}`);
+      }
+    } catch (error) {
+      usuario.setAvailable(!novoStatus);
+      console.error('Erro ao atualizar disponibilidade:', error);
+    }
+    atualizarUISwitch(usuario.isAvailable());
+  });
+  function atualizarUISwitch(disponivel: boolean) {
+    $('.lobby-switch').attr('aria-checked', String(disponivel));
+    if (!usuario) return;
+    const perfil = `<img
+              src="${agents.find((agent) => agent.displayName === usuario.getFAgent())?.displayIcon}"
+              alt="Avatar"
+              class="user-avatar rounded-3"
+            />
+            <figcaption class="d-flex flex-column lh-sm">
+              <span class="user-name fw-bold text-white">${usuario.getUsername()}</span>
+              <span class="user-status">${disponivel ? 'Online' : 'Offline'}</span>
+              </figcaption>`;
+    $('#miniperfil').empty().append(perfil);
+  }
+  atualizarUISwitch(usuario.isAvailable());
+
   //#endregion//
+
   //#region[#321]//
   const ORDEM_RANKS: rankValorant[] = [
     'FERRO',
@@ -66,6 +98,15 @@ $(async function () {
     'IMORTAL',
     'RADIANTE',
   ];
+  const ORDEM_SUBS: subdivisionRank[] = ['I', 'II', 'III'];
+
+  function eloParaPontos(rank: rankValorant, sub: subdivisionRank): number {
+    const idxRank = ORDEM_RANKS.indexOf(rank);
+    if (rank === 'RADIANTE') return 24;
+    const idxSub = ORDEM_SUBS.indexOf(sub);
+    return idxRank * 3 + (idxSub === -1 ? 0 : idxSub);
+  }
+  const userSub = usuario.getSRank();
   const userRank = usuario.getRank();
   const indexOfRank: number = ORDEM_RANKS.indexOf(userRank);
 
@@ -77,30 +118,33 @@ $(async function () {
     rankMaximo = 1;
     rankMinimo = 0;
     subMinimo = 'I';
-    subMaximo = usuario.getSRank();
+    subMaximo = userSub;
+  } else if (indexOfRank === 7) {
+    rankMinimo = 6;
+    rankMaximo = 8;
+    subMinimo = userSub;
+    subMaximo = '';
   } else if (indexOfRank === 8) {
     rankMaximo = 8;
     rankMinimo = 7;
     subMinimo = 'I';
     subMaximo = '';
-    subMaximo = rankMaximo === 8 ? '' : subMinimo;
   } else {
     rankMinimo = indexOfRank - 1;
     rankMaximo = indexOfRank + 1;
-    subMinimo = usuario.getSRank();
-    subMaximo = subMinimo;
+    subMinimo = userSub;
+    subMaximo = userSub;
   }
-  function formatarElo(indice: number, sub: subdivisionRank): string {
-    const nome = ORDEM_RANKS[indice];
-    return sub ? `${nome} ${sub}` : nome;
-  }
-
+  const pontosMinimo = eloParaPontos(ORDEM_RANKS[rankMinimo], subMinimo);
+  const pontosMaximo = eloParaPontos(ORDEM_RANKS[rankMaximo], subMaximo);
+  const textoMinimo = `${ORDEM_RANKS[rankMinimo]} ${subMinimo}`.trim();
+  const textoMaximo = `${ORDEM_RANKS[rankMaximo]} ${subMaximo}`.trim();
   const elorange = `<figure class="d-flex align-items-center gap-2 mb-0">
                     <span class="elo-icon-wrapper rounded-2">
                       <img src="${ranks.find((rank) => rank.divisionName === ORDEM_RANKS[rankMinimo])?.largeIcon}" alt="${ORDEM_RANKS[rankMinimo]}" />
                     </span>
                     <figcaption class="d-flex flex-column lh-1">
-                      <strong class="small text-white">${formatarElo(rankMinimo, subMinimo)}</strong>
+                      <strong class="small text-white">${textoMinimo}</strong>
                       <small class="text-muted-custom">Mínimo</small>
                     </figcaption>
                   </figure>  
@@ -110,7 +154,7 @@ $(async function () {
                       <img src="${ranks.find((rank) => rank.divisionName === ORDEM_RANKS[rankMaximo])?.largeIcon}" alt="${ORDEM_RANKS[rankMaximo]}" />
                     </span>
                     <figcaption class="d-flex flex-column lh-1">
-                      <strong class="small text-white">${formatarElo(rankMaximo, subMaximo)}</strong>
+                      <strong class="small text-white">${textoMaximo}</strong>
                       <small class="text-muted-custom">Máximo</small>
                     </figcaption>
                   </figure>`;
@@ -134,8 +178,8 @@ $(async function () {
     }
 
     const jogadoresFiltrados = otherUsers.filter((user) => {
-      const idxOutro = ORDEM_RANKS.indexOf(user.getRank());
-      const bateElo = idxOutro >= rankMinimo && idxOutro <= rankMaximo;
+      const idxOutro = eloParaPontos(user.getRank(), user.getSRank());
+      const bateElo = idxOutro >= pontosMinimo && idxOutro <= pontosMaximo;
 
       const bateTurno = user.getATimes().some((turno) => usuario!.getATimes().includes(turno));
 
@@ -147,7 +191,8 @@ $(async function () {
         commsSelecionadas.length === 0 ||
         user.getCommunication().some((comm) => commsSelecionadas.includes(comm));
 
-      return bateElo && bateTurno && bateRole && bateComm;
+      const estaVisivel = user.isAvailable();
+      return estaVisivel && bateElo && bateTurno && bateRole && bateComm;
     });
 
     renderCards(jogadoresFiltrados);
@@ -282,16 +327,43 @@ $(async function () {
     }
   }
   getCompatibleCrias();
+  //#endregion//
+  //#region[#404]//
   $(document).on('click', '.btn-copy-id', async function () {
     const btn = $(this);
     const RiotID = btn.data('id') as string;
 
     await navigator.clipboard.writeText(RiotID);
-
+    $.toast({
+      heading: 'Riot ID Copiado!',
+      text: `${RiotID} pronto para colar no Valorant.`,
+      icon: 'success',
+      position: 'bottom-right',
+      loaderBg: '#ffff',
+      hideAfter: 2500,
+    });
     btn.html('<i class="bi bi-check-lg me-2"></i>ID Copiado!');
     setTimeout(() => {
       btn.html('<i class="bi bi-person-plus-fill me-2"></i>Copiar ID');
     }, 2000);
   });
+  //#endregion//
+  //#region[#123]//
+  const qtdDisponiveis = otherUsers.filter((user) => {
+    const pontosOutro = eloParaPontos(user.getRank(), user.getSRank());
+    return (
+      pontosOutro >= pontosMinimo &&
+      pontosOutro <= pontosMaximo &&
+      user.isAvailable() &&
+      user.getATimes().some((turno) => usuario!.getATimes().includes(turno))
+    );
+  }).length;
+
+  const fltdisponivel = `<p class="d-flex align-items-baseline gap-2 mb-0">
+                  <strong class="fs-3 lh-1 text-white">${qtdDisponiveis}</strong>
+                  <span class="small text-muted-custom">Jogadores disponíveis</span>
+                </p>
+                <span class="small text-secondary">Turnos ${usuario.getATimes().join(', ')}</span>`;
+  $('#flt-disponivel').append(fltdisponivel);
   //#endregion//
 });

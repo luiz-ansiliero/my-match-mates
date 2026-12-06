@@ -31,7 +31,8 @@
       "communication": [
         "Discord",
         "Voip"
-      ]
+      ],
+      "available": true
     },
     {
       "username": "TestDollCad",
@@ -67,6 +68,7 @@
       "communication": [
         "Discord"
       ],
+      "available": true,
       "id": "XwXL0ZiCwBc"
     },
     {
@@ -104,6 +106,7 @@
       "communication": [
         "Chat"
       ],
+      "available": true,
       "id": "uFeR01aBcD1"
     },
     {
@@ -143,6 +146,7 @@
         "Voip",
         "Chat"
       ],
+      "available": true,
       "id": "uFeR02eFgH2"
     },
     {
@@ -183,6 +187,7 @@
         "Discord",
         "Voip"
       ],
+      "available": true,
       "id": "uFeR03iJkL3"
     },
     {
@@ -223,6 +228,7 @@
       "communication": [
         "Discord"
       ],
+      "available": true,
       "id": "uBrZ01mNoP4"
     },
     {
@@ -263,6 +269,7 @@
         "Voip",
         "Discord"
       ],
+      "available": true,
       "id": "uBrZ02qRsT5"
     },
     {
@@ -303,6 +310,7 @@
         "Voip",
         "Chat"
       ],
+      "available": true,
       "id": "uBrZ03uVwX6"
     },
     {
@@ -342,6 +350,7 @@
       "communication": [
         "Voip"
       ],
+      "available": true,
       "id": "uPrT01yZaB7"
     },
     {
@@ -380,6 +389,7 @@
         "Discord",
         "Chat"
       ],
+      "available": true,
       "id": "uPrT02cDeF8"
     },
     {
@@ -420,6 +430,7 @@
         "Discord",
         "Chat"
       ],
+      "available": true,
       "id": "uPrT03gHiJ9"
     },
     {
@@ -460,6 +471,7 @@
         "Discord",
         "Voip"
       ],
+      "available": true,
       "id": "uOuR01kLmN0"
     },
     {
@@ -501,6 +513,7 @@
         "Voip",
         "Discord"
       ],
+      "available": true,
       "id": "uOuR02oPqR1"
     },
     {
@@ -540,6 +553,7 @@
         "Voip",
         "Discord"
       ],
+      "available": true,
       "id": "gACWQuDr5os"
     },
     {
@@ -579,6 +593,7 @@
         "Voip",
         "Chat"
       ],
+      "available": true,
       "id": "uPlT01sTuV2"
     },
     {
@@ -620,6 +635,7 @@
         "Discord",
         "Voip"
       ],
+      "available": true,
       "id": "uPlT02wXyZ3"
     },
     {
@@ -658,6 +674,7 @@
       "communication": [
         "Discord"
       ],
+      "available": true,
       "id": "uPlT03aBcD4"
     },
     {
@@ -699,6 +716,7 @@
         "Voip",
         "Discord"
       ],
+      "available": true,
       "id": "uDiA01eFgH5"
     },
     {
@@ -736,6 +754,7 @@
       "communication": [
         "Voip"
       ],
+      "available": true,
       "id": "uDiA02iJkL6"
     },
     {
@@ -778,6 +797,7 @@
         "Voip",
         "Chat"
       ],
+      "available": true,
       "id": "uDiA03mNoP7"
     },
     {
@@ -818,6 +838,7 @@
         "Voip",
         "Discord"
       ],
+      "available": true,
       "id": "uAsC01qRsT8"
     },
     {
@@ -859,6 +880,7 @@
         "Voip",
         "Discord"
       ],
+      "available": true,
       "id": "uAsC02uVwX9"
     },
     {
@@ -898,6 +920,7 @@
         "Discord",
         "Voip"
       ],
+      "available": true,
       "id": "uAsC03yZaB0"
     },
     {
@@ -939,6 +962,7 @@
         "Voip",
         "Discord"
       ],
+      "available": true,
       "id": "uImO01cDeF1"
     },
     {
@@ -981,6 +1005,7 @@
         "Voip",
         "Discord"
       ],
+      "available": true,
       "id": "uImO02gHiJ2"
     },
     {
@@ -1022,6 +1047,7 @@
         "Discord",
         "Chat"
       ],
+      "available": true,
       "id": "uImO03kLmN3"
     },
     {
@@ -1067,6 +1093,7 @@
         "Voip",
         "Discord"
       ],
+      "available": true,
       "id": "uRaD01oPqR4"
     },
     {
@@ -1114,6 +1141,7 @@
         "Discord",
         "Chat"
       ],
+      "available": true,
       "id": "BxHgAEBjBt4"
     }
   ],

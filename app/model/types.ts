@@ -59,6 +59,8 @@ export class User {
   private aDays: days[] = [];
   private aTimes: times[] = [];
   private communication: communication[] = [];
+  private available: boolean;
+  private id: string;
 
   public constructor(
     username: string,
@@ -73,6 +75,8 @@ export class User {
     aDays: days[],
     aTimes: times[],
     communication: communication[],
+    available: boolean,
+    id: string,
   ) {
     this.username = username;
     this.password = password;
@@ -98,6 +102,8 @@ export class User {
     for (let i: number = 0; i < communication.length; i++) {
       this.communication.push(communication[i] as communication);
     }
+    this.available = available ?? true;
+    this.id = id;
   }
 
   public getUsername(): string {
@@ -143,9 +149,17 @@ export class User {
   public getATimes(): times[] {
     return this.aTimes;
   }
-
+  public isAvailable(): boolean {
+    return this.available;
+  }
+  public setAvailable(status: boolean): void {
+    this.available = status;
+  }
   public getCommunication(): communication[] {
     return this.communication;
+  }
+  public getID(): string {
+    return this.id;
   }
   public static fromJSON(userData: any): User {
     return new User(
@@ -161,6 +175,8 @@ export class User {
       userData.aDays ?? [],
       userData.aTimes ?? [],
       userData.communication ?? [],
+      userData.available ?? true,
+      userData.id ?? '',
     );
   }
 }
