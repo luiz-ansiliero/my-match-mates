@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Match Mates - Cadastro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <script type="module" crossorigin src="../../assets/cadastro-B93C0Pa8.js"></script>
+    <link rel="modulepreload" crossorigin href="../../assets/types-DimNS8gb.js">
+    <link rel="modulepreload" crossorigin href="../../assets/loadEvents-DD-gLiHD.js">
+    <link rel="modulepreload" crossorigin href="../../assets/validation-CmfYOH7f.js">
+    <link rel="stylesheet" crossorigin href="../../assets/loadEvents-BdsHK-_b.css">
+    <link rel="stylesheet" crossorigin href="../../assets/cadastro-CnZO4gaq.css">
+  </head>
+  <body class="background min-vh-100 d-flex flex-column justify-content-between">
+    <!-- #region [rgba(155, 89, 182, 0.15)] Fluxo de Cadastro -->
+    <main class="z-content flex-grow-1 d-flex align-items-center justify-content-center p-3 p-md-4">
+      <section
+        class="cadastro-card card border-0 rounded-4 shadow-lg p-3 p-md-4 d-flex flex-column align-items-stretch"
+      >
+        <ul class="nav nav-pills d-none gap-2" id="cadastroPills" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active bg-warning"
+              id="tab-1"
+              data-bs-toggle="pill"
+              data-bs-target="#step-1"
+              type="button"
+              role="tab"
+            ></button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link bg-warning"
+              id="tab-2"
+              data-bs-toggle="pill"
+              data-bs-target="#step-2"
+              type="button"
+              role="tab"
+            ></button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link bg-warning"
+              id="tab-3"
+              data-bs-toggle="pill"
+              data-bs-target="#step-3"
+              type="button"
+              role="tab"
+            ></button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link bg-warning"
+              id="tab-4"
+              data-bs-toggle="pill"
+              data-bs-target="#step-4"
+              type="button"
+              role="tab"
+            ></button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link bg-warning"
+              id="tab-5"
+              data-bs-toggle="pill"
+              data-bs-target="#step-5"
+              type="button"
+              role="tab"
+            ></button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link bg-warning"
+              id="tab-6"
+              data-bs-toggle="pill"
+              data-bs-target="#step-6"
+              type="button"
+              role="tab"
+            ></button>
+          </li>
+        </ul>
+        <!-- #endregion -->
+        <!-- #region [rgba(231, 76, 60, 0.15)] Cadastro Passo 1- Credenciais -->
+        <form class="tab-content w-100" id="form-cadastro" action="#" method="post">
+          <article
+            class="tab-pane fade show active"
+            id="step-1"
+            role="tabpanel"
+            aria-labelledby="tab-1"
+          >
+            <div class="d-flex flex-column gap-3">
+              <p
+                class="step-badge badge rounded-pill px-3 py-2 text-uppercase d-inline-flex align-items-center gap-2 align-self-start mb-0"
+              >
+                <span class="step-dot rounded-circle"></span>
+                <span>PASSO 1 DE 6 • Cadastro de usuário</span>
+              </p>
+
+              <header class="step-header-box p-3 rounded-3">
+                <h1 class="step-title fs-3 fw-bold">Nome de Usuário</h1>
+                <p class="step-subtitle small text-muted-custom">
+                  Preencha com seu nome de usuário e sua senha, nenhuma destas informações será
+                  revelada a outros usuários.
+                </p>
+              </header>
+
+              <fieldset
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <label for="cad-username" class="visually-hidden">Usuário</label>
+                <input
+                  type="text"
+                  id="cad-username"
+                  name="username"
+                  class="form-control input-box-dark"
+                  placeholder="usuário"
+                  required
+                  pattern="[a-zA-Z0-9_#!@$%&*,.;:\-]{3,16}"
+                  autocomplete="new-password"
+                  data-bwignore
+                />
+                <ul class="list-unstyled mb-0 mt-2 ps-1 d-flex flex-column gap-1">
+                  <li
+                    id="isdisp"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Nome de usuário disponível</span>
+                  </li>
+                  <li
+                    class="patrnvalid checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Possui de 3 a 16 letras</span>
+                  </li>
+                  <li
+                    class="patrnvalid checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Não possuí espaços</span>
+                  </li>
+                </ul>
+              </fieldset>
+
+              <fieldset
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <label for="cad-password" class="visually-hidden">Senha</label>
+                <input
+                  type="password"
+                  id="cad-password"
+                  name="password"
+                  class="form-control input-box-dark"
+                  placeholder="senha"
+                  autocomplete="new-password"
+                  required
+                  data-bwignore
+                />
+                <ul class="list-unstyled mb-0 mt-2 ps-1 d-flex flex-column gap-1">
+                  <li
+                    id="passVal1"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Conter letras maiúsculas e minúsculas</span>
+                  </li>
+                  <li
+                    id="passVal2"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Não ser o seu nome de usuário</span>
+                  </li>
+                  <li
+                    id="passVal3"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Ter ao menos um número</span>
+                  </li>
+                  <li
+                    id="passVal4"
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Ter ao menos um caractere especial (!@#$%&*,.)</span>
+                  </li>
+                </ul>
+              </fieldset>
+
+              <footer class="d-flex flex-column align-items-center mt-2">
+                <button
+                  type="button"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="first"
+                  disabled
+                >
+                  Próximo
+                </button>
+                <a
+                  href="../../index.html"
+                  class="btn btn-link text-muted-custom small mt-2 text-decoration-underline"
+                >
+                  Já possui uma conta? Fazer login
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- #endregion -->
+          <!-- #region [rgba(40, 12, 90, 0.15)] Cadastro Passo 2 - Riot ID -->
+          <article class="tab-pane fade" id="step-2" role="tabpanel" aria-labelledby="tab-2">
+            <div class="d-flex flex-column gap-3">
+              <p
+                class="step-badge badge rounded-pill px-3 py-2 text-uppercase d-inline-flex align-items-center gap-2 align-self-start mb-0"
+              >
+                <span class="step-dot rounded-circle"></span>
+                <span>PASSO 2 DE 6 • Cadastro de usuário</span>
+              </p>
+
+              <header class="step-header-box p-3 rounded-3">
+                <h2 class="step-title fs-3 fw-bold">Riot ID</h2>
+                <p class="step-subtitle small text-muted-custom">
+                  Preencha o espaço com um ID Riot válido, atente-se a espaços e à corretude da TAG.
+                  Essa informação é visível para outros usuários.
+                </p>
+              </header>
+
+              <fieldset
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <label for="cad-riotid" class="visually-hidden">Riot ID</label>
+                <input
+                  type="text"
+                  id="cad-riotid"
+                  name="riotId"
+                  class="form-control input-box-dark"
+                  placeholder="ID#TAG"
+                  required
+                  autocomplete="new-password"
+                  data-bwignore
+                />
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-0 mt-2 ps-1">
+                  <li
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                    id="valRID0"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>ID Riot válido</span>
+                  </li>
+                  <li
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                    id="valRID1"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Contém o caractere # separando o nome e a tagline</span>
+                  </li>
+
+                  <li
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                    id="valRID2"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Nome de jogo com 3 a 16 caracteres</span>
+                  </li>
+
+                  <li
+                    class="checklist-item d-flex align-items-center gap-2 small text-secondary"
+                    id="valRID3"
+                  >
+                    <span
+                      class="check-icon rounded-circle d-flex align-items-center justify-content-center"
+                      >✕</span
+                    >
+                    <span>Tagline com 3 a 5 caracteres</span>
+                  </li>
+                </ul>
+              </fieldset>
+
+              <footer class="d-flex flex-column align-items-center mt-2">
+                <button
+                  type="button"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="second"
+                  disabled
+                >
+                  Próximo
+                </button>
+                <button
+                  type="button"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
+                >
+                  Voltar à etapa anterior
+                </button>
+              </footer>
+            </div>
+          </article>
+          <!-- #endregion -->
+          <!-- #region [rgba(241, 196, 15, 0.15)] Cadastro Passo 3 - Matchmaking e Funções -->
+          <article class="tab-pane fade" id="step-3" role="tabpanel" aria-labelledby="tab-3">
+            <div class="d-flex flex-column gap-3">
+              <p
+                class="step-badge badge rounded-pill px-3 py-2 text-uppercase d-inline-flex align-items-center gap-2 align-self-start mb-0"
+              >
+                <span class="step-dot rounded-circle"></span>
+                <span>PASSO 3 DE 6 • Cadastro de usuário</span>
+              </p>
+
+              <header class="step-header-box p-3 rounded-3">
+                <h2 class="step-title fs-3 fw-bold">Informações de jogo</h2>
+                <p class="step-subtitle small text-muted-custom">
+                  Preencha cada campo com as informações referentes às suas características no
+                  Valorant. Essa informação é usada para encontrar outros jogadores.
+                </p>
+              </header>
+
+              <section
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <header class="section-label d-flex align-items-center gap-2 fw-bold text-white">
+                  <i class="bi bi-trophy-fill text-primary"></i>
+                  <h3 class="fs-6 fw-bold mb-0">Matchmaking</h3>
+                </header>
+                <p class="section-desc small text-muted-custom">
+                  Selecione o elo em que você está para encontrar jogadores do seu nível!
+                </p>
+
+                <ul id="ranklist" class="row row-cols-3 g-2 list-unstyled mb-0"></ul>
+
+                <nav class="tier-division-bar align-self-center px-3 py-2 rounded-3 mt-2">
+                  <span class="division-label">Posição atual:</span>
+                  <label class="subrank btn-division" for="I">
+                    <input type="radio" class="d-none" name="sub" id="I" value="I" required />I
+                  </label>
+                  <label class="subrank btn-division" for="II">
+                    <input type="radio" class="d-none" name="sub" id="II" value="II" required />II
+                  </label>
+                  <label class="subrank btn-division" for="III">
+                    <input
+                      type="radio"
+                      class="d-none"
+                      name="sub"
+                      id="III"
+                      value="III"
+                      required
+                    />III
+                  </label>
+                </nav>
+              </section>
+
+              <section
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <header
+                  class="section-label d-flex align-items-center justify-content-between fw-bold text-white"
+                >
+                  <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-people-fill text-primary"></i>
+                    <h3 class="fs-6 fw-bold mb-0">Funções preferidas</h3>
+                  </span>
+                  <span class="badge rounded-pill bg-danger bg-opacity-25 text-primary small"
+                    >Até duas</span
+                  >
+                </header>
+
+                <ul class="row row-cols-2 g-2 list-unstyled mb-0">
+                  <li class="col">
+                    <label for="Duelista" class="role-card-item w-100 mb-0">
+                      <span class="d-flex align-items-center gap-2">
+                        <input
+                          type="checkbox"
+                          class="d-none"
+                          name="roles"
+                          id="Duelista"
+                          value="Duelista"
+                        />
+                        <img src="../../roles/duelista.webp" alt="duelista" />
+                        <span class="role-title">Duelista</span>
+                      </span>
+                      <span class="check-circle"></span>
+                    </label>
+                  </li>
+                  <li class="col">
+                    <label for="Controlador" class="role-card-item w-100 mb-0">
+                      <span class="d-flex align-items-center gap-2">
+                        <input
+                          type="checkbox"
+                          class="d-none"
+                          name="roles"
+                          id="Controlador"
+                          value="Controlador"
+                        />
+                        <img src="../../roles/controlador.webp" alt="controlador" />
+                        <span class="role-title">Controlador</span>
+                      </span>
+                      <span class="check-circle"></span>
+                    </label>
+                  </li>
+                  <li class="col">
+                    <label for="Iniciador" class="role-card-item w-100 mb-0">
+                      <span class="d-flex align-items-center gap-2">
+                        <input
+                          type="checkbox"
+                          class="d-none"
+                          name="roles"
+                          id="Iniciador"
+                          value="Iniciador"
+                        />
+                        <img src="../../roles/iniciador.webp" alt="iniciador" />
+                        <span class="role-title">Iniciador</span>
+                      </span>
+                      <span class="check-circle"></span>
+                    </label>
+                  </li>
+                  <li class="col">
+                    <label for="Sentinela" class="role-card-item w-100 mb-0">
+                      <span class="d-flex align-items-center gap-2">
+                        <input
+                          type="checkbox"
+                          class="d-none"
+                          name="roles"
+                          id="Sentinela"
+                          value="Sentinela"
+                        />
+                        <img src="../../roles/sentinela.webp" alt="sentinela" />
+                        <span class="role-title">Sentinela</span>
+                      </span>
+                      <span class="check-circle"></span>
+                    </label>
+                  </li>
+                </ul>
+              </section>
+
+              <footer class="d-flex flex-column align-items-center mt-2">
+                <button
+                  type="button"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="third"
+                  disabled
+                >
+                  Próximo
+                </button>
+                <button
+                  type="button"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
+                >
+                  Voltar à etapa anterior
+                </button>
+              </footer>
+            </div>
+          </article>
+          <!-- #endregion -->
+
+          <!-- #region [rgba(52, 73, 94, 0.15)] Cadastro Passo 4 - Seleção de Agentes aptos -->
+          <article class="tab-pane fade" id="step-4" role="tabpanel" aria-labelledby="tab-4">
+            <div class="d-flex flex-column gap-3">
+              <p
+                class="step-badge badge rounded-pill px-3 py-2 text-uppercase d-inline-flex align-items-center gap-2 align-self-start mb-0"
+              >
+                <span class="step-dot rounded-circle"></span>
+                <span>PASSO 4 DE 6 • Cadastro de usuário</span>
+              </p>
+
+              <header class="step-header-box p-3 rounded-3">
+                <h2 class="step-title fs-3 fw-bold">Agentes em Jogo</h2>
+                <p class="step-subtitle small text-muted-custom">
+                  Selecione até oito agentes que você sabe ou gosta de jogar em partidas
+                  competitivas.
+                </p>
+              </header>
+
+              <section
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <header
+                  class="section-label d-flex align-items-center justify-content-between fw-bold text-white"
+                >
+                  <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-person-badge text-primary"></i>
+                    <h3 class="fs-6 fw-bold mb-0">Agentes Aptos</h3>
+                  </span>
+                  <span class="badge rounded-pill bg-danger bg-opacity-25 text-primary small"
+                    >Até Oito</span
+                  >
+                </header>
+
+                <ul
+                  id="cad-aAgents"
+                  class="row row-cols-4 g-2 agents-grid-scroll list-unstyled mb-0"
+                ></ul>
+              </section>
+
+              <footer class="d-flex flex-column align-items-center mt-2">
+                <button
+                  type="button"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="fourth"
+                  disabled
+                >
+                  Próximo
+                </button>
+                <button
+                  type="button"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
+                >
+                  Voltar à etapa anterior
+                </button>
+              </footer>
+            </div>
+          </article>
+          <!-- #endregion -->
+
+          <!-- #region [rgba(255, 105, 180, 0.2)] Cadastro Passo 5 - Seleção de Agentes preferidos e agente favorito-->
+          <article class="tab-pane fade" id="step-5" role="tabpanel" aria-labelledby="tab-5">
+            <div class="d-flex flex-column gap-3">
+              <p
+                class="step-badge badge rounded-pill px-3 py-2 text-uppercase d-inline-flex align-items-center gap-2 align-self-start mb-0"
+              >
+                <span class="step-dot rounded-circle"></span>
+                <span>PASSO 5 DE 6 • Cadastro de usuário</span>
+              </p>
+
+              <header class="step-header-box p-3 rounded-3">
+                <h2 class="step-title fs-3 fw-bold">Personalização</h2>
+                <p class="step-subtitle small text-muted-custom">
+                  Essas informações são usadas para personalizar seu card de jogador nas abas de
+                  busca.
+                </p>
+              </header>
+
+              <section
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <header
+                  class="section-label d-flex align-items-center justify-content-between fw-bold text-white"
+                >
+                  <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-person-fill text-primary"></i>
+                    <h3 class="fs-6 fw-bold mb-0">Agentes Preferidos</h3>
+                  </span>
+                  <span class="badge rounded-pill bg-danger bg-opacity-25 text-primary small"
+                    >Até Dois</span
+                  >
+                </header>
+                <p class="section-desc small text-muted-custom">
+                  Selecione dois agentes que você tem preferência em jogar.
+                </p>
+
+                <ul id="cad-pAgents" class="row row-cols-4 g-2 list-unstyled mb-0"></ul>
+              </section>
+
+              <section
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <header
+                  class="section-label d-flex align-items-center justify-content-between fw-bold text-white"
+                >
+                  <span class="d-flex align-items-center gap-2">
+                    <i class="bi bi-star-fill text-warning"></i>
+                    <h3 class="fs-6 fw-bold mb-0">Agente Favorito</h3>
+                  </span>
+                  <span class="agent-stat-pill gold">Um</span>
+                </header>
+                <p class="section-desc small text-muted-custom">
+                  Selecione seu agente favorito, ele será usado como sua foto de perfil.
+                </p>
+
+                <ul id="cad-fAgent" class="row row-cols-4 g-2 list-unstyled mb-0"></ul>
+              </section>
+
+              <footer class="d-flex flex-column align-items-center mt-2">
+                <button
+                  type="button"
+                  class="next btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow"
+                  id="fifty"
+                  disabled
+                >
+                  Próximo
+                </button>
+                <button
+                  type="button"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
+                >
+                  Voltar à etapa anterior
+                </button>
+              </footer>
+            </div>
+          </article>
+          <!-- #endregion -->
+
+          <!-- #region [rgba(0, 188, 212, 0.15)] Cadastro Passo 6 - Disponibilidade e Comunicação -->
+          <article class="tab-pane fade" id="step-6" role="tabpanel" aria-labelledby="tab-6">
+            <div class="d-flex flex-column gap-3">
+              <p
+                class="step-badge badge rounded-pill px-3 py-2 text-uppercase d-inline-flex align-items-center gap-2 align-self-start mb-0"
+              >
+                <span class="step-dot rounded-circle"></span>
+                <span>PASSO 6 DE 6 • Cadastro de usuário</span>
+              </p>
+
+              <header class="step-header-box p-3 rounded-3">
+                <h2 class="step-title fs-3 fw-bold">Disponibilidade e comunicação</h2>
+                <p class="step-subtitle small text-muted-custom">
+                  Nos campos abaixo você deve selecionar os dias da semana e horários em que joga,
+                  além de definir quais métodos de comunicação costuma usar.
+                </p>
+              </header>
+
+              <section
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <header class="section-label d-flex align-items-center gap-2 fw-bold text-white">
+                  <i class="bi bi-calendar-week-fill text-primary"></i>
+                  <h3 class="fs-6 fw-bold mb-0">Dias ativos</h3>
+                </header>
+                <nav class="d-flex justify-content-between gap-1 w-100">
+                  <label class="btn-day-pill" for="Seg">
+                    <input type="checkbox" name="days" id="Seg" value="Seg" class="d-none" />Seg
+                  </label>
+                  <label class="btn-day-pill" for="Ter">
+                    <input type="checkbox" name="days" id="Ter" value="Ter" class="d-none" />Ter
+                  </label>
+                  <label class="btn-day-pill" for="Qua">
+                    <input type="checkbox" name="days" id="Qua" value="Qua" class="d-none" />Qua
+                  </label>
+                  <label class="btn-day-pill" for="Qui">
+                    <input type="checkbox" name="days" id="Qui" value="Qui" class="d-none" />Qui
+                  </label>
+                  <label class="btn-day-pill" for="Sex">
+                    <input type="checkbox" name="days" id="Sex" value="Sex" class="d-none" />Sex
+                  </label>
+                  <label class="btn-day-pill" for="Sab">
+                    <input type="checkbox" name="days" id="Sab" value="Sab" class="d-none" />Sab
+                  </label>
+                  <label class="btn-day-pill" for="Dom">
+                    <input type="checkbox" name="days" id="Dom" value="Dom" class="d-none" />Dom
+                  </label>
+                </nav>
+              </section>
+
+              <section
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <header class="section-label d-flex align-items-center gap-2 fw-bold text-white">
+                  <i class="bi bi-clock-history text-primary"></i>
+                  <h3 class="fs-6 fw-bold mb-0">Horários e disponibilidade</h3>
+                </header>
+                <p class="section-desc small text-muted-custom">Faixa horária habitual:</p>
+                <ul class="row row-cols-2 g-2 list-unstyled mb-0">
+                  <li class="col">
+                    <input type="checkbox" name="times" id="Man" value="Man" class="d-none" />
+                    <label for="Man" class="slot-card-item w-100 mb-0">
+                      <p class="slot-name">Manhã</p>
+                      <span class="slot-time">08h - 12h</span>
+                    </label>
+                  </li>
+                  <li class="col">
+                    <input type="checkbox" name="times" id="Tar" value="Tar" class="d-none" />
+                    <label for="Tar" class="slot-card-item w-100 mb-0">
+                      <p class="slot-name">Tarde</p>
+                      <span class="slot-time">13h - 18h</span>
+                    </label>
+                  </li>
+                  <li class="col">
+                    <input type="checkbox" name="times" id="Noi" value="Noi" class="d-none" />
+                    <label for="Noi" class="slot-card-item w-100 mb-0">
+                      <p class="slot-name">Noite</p>
+                      <span class="slot-time">19h - 00h</span>
+                    </label>
+                  </li>
+                  <li class="col">
+                    <input type="checkbox" name="times" id="Mad" value="Mad" class="d-none" />
+                    <label for="Mad" class="slot-card-item w-100 mb-0">
+                      <p class="slot-name">Madrugada</p>
+                      <span class="slot-time">00h - 05h</span>
+                    </label>
+                  </li>
+                </ul>
+              </section>
+
+              <section
+                class="step-section-box card bg-warning border border-secondary border-opacity-25 rounded-3 p-3 d-flex flex-column"
+              >
+                <header class="section-label d-flex align-items-center gap-2 fw-bold text-white">
+                  <i class="bi bi-chat-quote-fill text-primary"></i>
+                  <h3 class="fs-6 fw-bold mb-0">Comunicação e bate-papo</h3>
+                </header>
+                <ul class="row row-cols-3 g-2 list-unstyled mb-0">
+                  <li class="col">
+                    <input
+                      type="checkbox"
+                      name="communication"
+                      id="Voip"
+                      value="Voip"
+                      class="d-none"
+                    />
+                    <label for="Voip" class="comm-card-item">
+                      <i class="bi bi-mic-fill"></i>
+                      <p class="comm-name">Microfone</p>
+                    </label>
+                  </li>
+                  <li class="col">
+                    <input
+                      type="checkbox"
+                      name="communication"
+                      id="Discord"
+                      value="Discord"
+                      class="d-none"
+                    />
+                    <label for="Discord" class="comm-card-item">
+                      <i class="bi bi-discord"></i>
+                      <p class="comm-name">Discord Call</p>
+                    </label>
+                  </li>
+                  <li class="col">
+                    <input
+                      type="checkbox"
+                      name="communication"
+                      id="Chat"
+                      value="Chat"
+                      class="d-none"
+                    />
+                    <label for="Chat" class="comm-card-item">
+                      <i class="bi bi-chat-dots-fill"></i>
+                      <p class="comm-name">Chat/ping</p>
+                    </label>
+                  </li>
+                </ul>
+              </section>
+              <footer class="d-flex flex-column align-items-center mt-2">
+                <input
+                  type="submit"
+                  class="btn btn-danger btn-red fw-bold text-uppercase rounded-3 shadow text-decoration-none"
+                  role="button"
+                  value="Finalizar"
+                  id="cad-submit"
+                  disabled
+                />
+                <button
+                  type="button"
+                  class="back btn btn-link text-muted-custom small mt-2 text-decoration-underline border-0 bg-transparent"
+                >
+                  Voltar à etapa anterior
+                </button>
+              </footer>
+            </div>
+          </article>
+        </form>
+        <!-- #endregion -->
+      </section>
+    </main>
+    <!-- #endregion -->
+
+    <!-- #region [rgba(74, 144, 226, 0.15)] Geral e Compartilhado -->
+    <footer class="login-footer border-top border-secondary border-opacity-10">
+      <div
+        class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between gap-2"
+      >
+        <div class="d-flex align-items-center gap-2">
+          <h2 class="footer-title fw-bold text-uppercase fs-5 text-light">MY MATCH MATES</h2>
+          <span class="footer-sub small text-muted-custom">• Valorant Duo finder</span>
+        </div>
+        <p class="footer-copy small text-muted-custom">
+          © 2026 MY MATCH MATES. Não afiliado à Riot Games Inc. Todos os direitos reservados.
+        </p>
+      </div>
+    </footer>
+    <!-- #endregion -->
+
+  </body>
+</html>
