@@ -31,7 +31,3 @@ Abaixo estão as funcionalidades principais do MVP (_Minimum Viable Product_):
 - **US03 - Feed de Jogadores:** Como um **Jogador Autenticado**, quero navegar pela aba "Explorar" e visualizar os cards de outros jogadores contendo seus Agentes Favoritos, Patente, Funções e status de disponibilidade.
 - **US04 - Filtragem Avançada:** Como um **Jogador Autenticado**, quero utilizar a barra lateral para filtrar a lista por Faixa de Elo (mínimo e máximo), Função Requerida (Duelista, Controlador, etc.) e Meio de Comunicação (Microfone, Discord Call, Chat/ping).
 - **US05 - Cópia de ID:** Como um **Jogador Autenticado**, quero clicar no botão "Copiar ID" dentro do card de um jogador para copiar o Riot ID/Discord diretamente para a área de transferência.
-
-### ⚡ Épico 3: Matchmaking Instantâneo (Aba Instant)
-
-- **US06 - Fila Instantânea:** Como um **Jogador Autenticado**, quero acionar a busca na aba "Instant" para receber sugestões imediatas de duos, trios e equipes (_Instant Duo_, _Instant Trio_, _Instant Comp_) alinhadas ao meu perfil tático.

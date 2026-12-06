@@ -8,7 +8,7 @@
 
 Este projeto tem como objetivo implementar progressivamente e de forma didática uma aplicação web voltada para a conexão de jogadores e formação de times no cenário de eSports (iniciando com suporte ao jogo Valorant). O sistema permite a autenticação de usuários, cadastro de perfil tático via formulário multi-etapas com seleção de preferências (Elo, Sub-divisão, Funções, Pool de Agentes, Disponibilidade e Comunicação), exibição de feed interativo e matchmaking instantâneo.
 
-O frontend da aplicação foi desenvolvido utilizando HTML5, Bootstrap CSS com Sass/SCSS e JavaScript (com jQuery), consumindo a API pública **Valorant-API** para mídias oficiais do jogo e o **JSON Server** para a simulação de persistência das contas e preferências dos usuários.
+O frontend da aplicação foi desenvolvido utilizando HTML5, Bootstrap CSS com Sass/SCSS e typescript (+ jQuery) compilado com vite, consumindo a API pública **Valorant-API** para mídias oficiais do jogo e o **JSON Server** para a simulação de persistência das contas e preferências dos usuários.
 
 ---
 
@@ -31,11 +31,13 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 ## 💻 Tecnologias e Dependências
 
-- **Framework CSS:** Bootstrap (Grid responsivo, utilitários de layout e componentes JS nativos, além de ser o framework mais usado do mundo).
-- **Preprocessador CSS:** Sass/SCSS (Escolhido para modularizar o CSS e sobrescrever as variáveis nativas do Bootstrap, permitindo aplicar fielmente o design desenhado no Figma).
-- **JavaScript:** ES6+ Vanilla JS + jQuery (Utilizados em conjunto para a manipulação dinâmica do DOM, controle de fluxo do formulário multi-etapas, gerenciamento de modais e requisições assíncronas).
-- **API Fake Local:** JSON Server (Empregado como API Fake local para simular a persistência de dados dos cadastros de usuários e suas preferências táticas na coleção `users`).
-- **API Pública Externa:** Valorant-API (API pública externa consumida para carregar dinamicamente as mídias oficiais atualizadas do jogo, como ícones de agentes e emblemas de patentes "Elos").
+- **Framework CSS:** Bootstrap v5.3.9 — Adotado pelo sistema de grid responsivo, utilitários de layout e componentes interativos nativos, acelerando a estruturação das telas.
+- **Pré-processador CSS:** Sass/SCSS (`sass-embedded`) — Escolhido para modularizar os estilos e sobrescrever as variáveis nativas do Bootstrap, aplicando fielmente a identidade visual projetada no Figma.
+- **Linguagem e Manipulação de DOM:** TypeScript v7.0.2 (compilado para ES6+ JS) + jQuery v4.1.0 — Utilizados em conjunto para garantir tipagem estática nas entidades do sistema, controle de fluxo do formulário multi-etapas, gerenciamento de modais e requisições assíncronas.
+- **Bundler e Ambiente de Build:** Vite v11.19.0 + Concurrently v10.1.0 — Empregados para compilar o TypeScript e o SCSS em tempo real, gerenciar múltiplas páginas HTML e executar simultaneamente o front-end e o servidor local durante o desenvolvimento.
+- **Notificações de Interface:** jQuery Toast Plugin v1.3.2 — Utilizado para exibir alertas visuais não intrusivos de validação, erros de autenticação e confirmações de salvamento no perfil.
+- **API Fake Local:** JSON Server v1.0.0-beta.15 — Empregado como back-end simulado para persistir e consultar os cadastros de usuários e suas preferências táticas na coleção `users`.
+- **API Pública Externa:** Valorant-API (`valorant-api.com`) — Consumida para carregar dinamicamente os dados e mídias oficiais atualizadas do jogo, como ícones de agentes e emblemas de patentes (elos).
 
 ---
 
