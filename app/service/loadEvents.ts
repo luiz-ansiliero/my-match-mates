@@ -12,22 +12,33 @@ interface APIlistRank {
     tiers: tiers[];
   }[];
 }
-export async function loadRanks(): Promise<tiers[] | null> {
-  const raksDataAPI = localStorage.getItem('ranks');
-  if (raksDataAPI !== null) {
-    return JSON.parse(raksDataAPI);
+export async function loadRanks(): Promise<tiers[] | undefined> {
+  try {
+    const raksDataAPI = localStorage.getItem('ranks');
+    if (raksDataAPI !== null) {
+      return JSON.parse(raksDataAPI);
+    }
+    const response = await fetch(`https://valorant-api.com/v1/competitivetiers?language=pt-BR`);
+    if (!response.ok) {
+      throw new Error(`Erro HTTP: ${response.status}`);
+    }
+    const ranksFromAPI: APIlistRank = await response.json();
+    const tiers = ranksFromAPI.data[ranksFromAPI.data.length - 1]?.tiers;
+    const filtredRanks: tiers[] = [];
+    for (let i: number = 3; i <= 27; i += 3) {
+      filtredRanks.push(tiers[i] as tiers);
+    }
+    localStorage.setItem('ranks', JSON.stringify(filtredRanks));
+    return filtredRanks;
+  } catch (error) {
+    console.log('Falha ao carregar Ranks', error);
+    $.toast({
+      heading: 'Erro ao carregar RAnks',
+      text: 'Não foi possível conectar à API do Valorant. Tente novamente mais tarde.',
+      icon: 'error',
+      position: 'top-right',
+    });
   }
-
-  const response = await fetch(`https://valorant-api.com/v1/competitivetiers?language=pt-BR`);
-  const ranksFromAPI: APIlistRank = await response.json();
-  const tiers = ranksFromAPI.data[ranksFromAPI.data.length - 1]?.tiers;
-  const filtredRanks: tiers[] = [];
-  if (!tiers) return null;
-  for (let i: number = 3; i <= 27; i += 3) {
-    filtredRanks.push(tiers[i] as tiers);
-  }
-  localStorage.setItem('ranks', JSON.stringify(filtredRanks));
-  return filtredRanks;
 }
 export interface agents {
   displayName: string;
@@ -37,21 +48,34 @@ export interface agents {
   };
 }
 
-export async function loadAgents(): Promise<agents[] | null> {
-  const agentsDataAPI = localStorage.getItem('agents');
-  if (agentsDataAPI !== null) {
-    return JSON.parse(agentsDataAPI);
+export async function loadAgents(): Promise<agents[] | undefined> {
+  try {
+    const agentsDataAPI = localStorage.getItem('agents');
+    if (agentsDataAPI !== null) {
+      return JSON.parse(agentsDataAPI);
+    }
+    const response = await fetch(
+      'https://valorant-api.com/v1/agents?language=pt-BR&isPlayableCharacter=true',
+    );
+    if (!response.ok) {
+      throw new Error(`Erro HTTP: ${response.status}`);
+    }
+    const agentsFromAPI = await response.json();
+    let filtredAgents: agents[] = [];
+    for (let i: number = 0; i < agentsFromAPI.data.length; i++) {
+      filtredAgents.push(agentsFromAPI.data[i]);
+    }
+    localStorage.setItem('agents', JSON.stringify(filtredAgents));
+    return filtredAgents;
+  } catch (error) {
+    console.log('Falha ao carregar Agentes', error);
+    $.toast({
+      heading: 'Erro ao carregar Agentes',
+      text: 'Não foi possível conectar à API do Valorant. Tente novamente mais tarde.',
+      icon: 'error',
+      position: 'top-right',
+    });
   }
-  const response = await fetch(
-    'https://valorant-api.com/v1/agents?language=pt-BR&isPlayableCharacter=true',
-  );
-  const agentsFromAPI = await response.json();
-  let filtredAgents: agents[] = [];
-  for (let i: number = 0; i < agentsFromAPI.data.length; i++) {
-    filtredAgents.push(agentsFromAPI.data[i]);
-  }
-  localStorage.setItem('agents', JSON.stringify(filtredAgents));
-  return filtredAgents;
 }
 
 export async function AgentsListLoad(ul: HTMLUListElement) {
