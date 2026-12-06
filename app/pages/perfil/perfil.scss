@@ -43,8 +43,6 @@
   }
 }
 
-// --- Estados de seleção dos inputs ---
-
 input[name='sRank']:checked + .btn-division {
   background-color: $color-primaria;
   border-color: $color-primaria;
@@ -128,8 +126,6 @@ input[name='communication']:checked + .comm-card-item {
   }
 }
 
-// --- Cards de Agentes ---
-
 .agent-card-item {
   position: relative;
   display: flex;
@@ -199,8 +195,6 @@ input[name='communication']:checked + .comm-card-item {
     opacity 0.2s ease,
     transform 0.2s ease;
 }
-
-// Estado selecionado comum
 input[type='checkbox']:checked + label {
   .agent-avatar {
     filter: grayscale(0%);
@@ -216,8 +210,6 @@ input[type='checkbox']:checked + label {
     transform: scale(1);
   }
 }
-
-// 1. APTOS ($color-status-online)
 input[name='aAgents']:checked + label,
 input[id^='a']:checked + label {
   .agent-card-item {
@@ -235,7 +227,6 @@ input[id^='a']:checked + label {
   }
 }
 
-// 2. PREFERIDOS ($color-primaria)
 input[name='pAgents']:checked + label,
 input[id^='p']:checked + label {
   .agent-card-item {
@@ -253,7 +244,6 @@ input[id^='p']:checked + label {
   }
 }
 
-// 3. FAVORITO ($color-gold / $color-gold-glow)
 input[name='fAgent']:checked + label .agent-card-item,
 input[id^='f']:checked + label .agent-card-item,
 input[type='checkbox']:checked + label .agent-card-item.is-favorito,

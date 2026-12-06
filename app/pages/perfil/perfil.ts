@@ -76,7 +76,7 @@ function validarPerfil(): string[] {
 }
 
 function marcarMultiplos(selector: string, valores: string[]) {
-  const lista = valores.map((v) => v.toUpperCase());
+  const lista = valores.map((valor) => valor.toUpperCase());
   $(selector)
     .filter((_, el) => lista.includes(String($(el).val()).toUpperCase()))
     .prop('checked', true);

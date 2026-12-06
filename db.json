@@ -1227,6 +1227,47 @@
       ],
       "available": true,
       "id": "joIqyhcUoVk"
+    },
+    {
+      "username": "TesteMobile",
+      "password": "1@aA",
+      "riotID": "asdasda#afd",
+      "rank": "BRONZE",
+      "sRank": "II",
+      "roles": [
+        "Duelista",
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Gekko",
+        "Tejo",
+        "Raze",
+        "Vyse",
+        "Viper",
+        "Hush",
+        "Veto",
+        "Astra"
+      ],
+      "pAgents": [
+        "Gekko",
+        "Raze"
+      ],
+      "fAgent": "Gekko",
+      "aDays": [
+        "Seg",
+        "Ter",
+        "Qua"
+      ],
+      "aTimes": [
+        "Man",
+        "Noi"
+      ],
+      "communication": [
+        "Discord",
+        "Chat"
+      ],
+      "available": true,
+      "id": "CBLXMPImc3U"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
