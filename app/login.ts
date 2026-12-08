@@ -1,8 +1,8 @@
-import $ from 'jquery';
-import 'bootstrap';
+import { $ } from './main';
 import { User } from './model/types';
 
 $(function () {
+  localStorage.setItem('loggedUser', '');
   $('#login-form').on('submit', async function (event: JQuery.SubmitEvent) {
     event.preventDefault();
     const USERNAME = String($('#usuario').val() ?? '').trim();

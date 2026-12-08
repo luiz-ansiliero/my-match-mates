@@ -1,6 +1,5 @@
 //#region [rgba(74, 144, 226, 0.15)] Imports e Sessão
-import $ from '../../service/jQueryGolbal';
-import 'bootstrap';
+import { $ } from '../../main';
 import 'jquery-toast-plugin';
 import 'jquery-toast-plugin/dist/jquery.toast.min.css';
 

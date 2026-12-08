@@ -1305,6 +1305,124 @@
       ],
       "available": true,
       "id": "6YjS25WI5c0"
+    },
+    {
+      "username": "User",
+      "password": "Laenjw24#",
+      "riotID": "User#123",
+      "rank": "PLATINA",
+      "sRank": "II",
+      "roles": [
+        "Controlador",
+        "Sentinela"
+      ],
+      "qAgents": [
+        "Gekko",
+        "Raze",
+        "Chamber",
+        "KAY/O",
+        "Hush",
+        "Phoenix",
+        "Iso",
+        "Clove"
+      ],
+      "pAgents": [
+        "Gekko",
+        "Raze"
+      ],
+      "fAgent": "Hush",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Man",
+        "Tar"
+      ],
+      "communication": [
+        "Discord",
+        "Chat"
+      ],
+      "available": true,
+      "id": "0rVXmcXcMrQ"
+    },
+    {
+      "username": "Vanela",
+      "password": "Vaan270715@",
+      "riotID": "Anto#Valen",
+      "rank": "RADIANTE",
+      "sRank": "",
+      "roles": [
+        "Controlador",
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Skye",
+        "Sova",
+        "Killjoy",
+        "Clove",
+        "Neon",
+        "Sage",
+        "Omen",
+        "Jett"
+      ],
+      "pAgents": [
+        "Neon",
+        "Jett"
+      ],
+      "fAgent": "Omen",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Man",
+        "Tar",
+        "Noi"
+      ],
+      "communication": [
+        "Voip",
+        "Discord"
+      ],
+      "available": true,
+      "id": "a43lypUHt2Q"
+    },
+    {
+      "username": "sdasdasd",
+      "password": "ASD123@a",
+      "riotID": "asdasd#asd",
+      "rank": "FERRO",
+      "sRank": "II",
+      "roles": [
+        "Duelista",
+        "Iniciador"
+      ],
+      "qAgents": [
+        "Gekko",
+        "Fade",
+        "Breach",
+        "Tejo",
+        "Chamber",
+        "Cypher",
+        "Sova"
+      ],
+      "pAgents": [
+        "Cypher"
+      ],
+      "fAgent": "Fade",
+      "aDays": [
+        "Sab",
+        "Dom"
+      ],
+      "aTimes": [
+        "Man",
+        "Noi"
+      ],
+      "communication": [
+        "Discord"
+      ],
+      "available": true,
+      "id": "li20RyTWtkU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
